@@ -128,7 +128,7 @@ Nima's Arcade was developed in stages. Its backbone was written in separate Pyth
 
 ## Share feedback and classroom photos
 
-I'd be thrilled to hear how you're using Nima's Arcade. If you try it with your class, please send a photo or screenshot of the app in action and your students enjoying it. Suggestions, feature ideas, and bug reports are welcome too.
+I'd be thrilled to hear how you're using Nima's Arcade. If you try it with your class, please send a photo of the app in action and your students enjoying it. Suggestions, feature ideas, and bug reports are welcome too.
 
 Please make sure you have the appropriate permission before emailing photos that identify students.
 
