@@ -1,0 +1,68 @@
+[
+  {
+    "id": "prof_c1_esl",
+    "name": "Period 1: Advanced ESL (C1/B2)",
+    "desc": "Academic vocabulary, C1 grammar inversions, idioms, and CAE speaking prep.",
+    "domain": "ESL",
+    "teamCount": 2,
+    "teams": {
+      "1": {
+        "name": "Red Dragons",
+        "roster": "Alex, Liam, Emma, Sophia",
+        "score": 0,
+        "perks": []
+      },
+      "2": {
+        "name": "Blue Phantoms",
+        "roster": "Lucas, Noah, Olivia, Mia",
+        "score": 0,
+        "perks": []
+      }
+    },
+    "lastModified": "10/27/2026"
+  },
+  {
+    "id": "prof_python_club",
+    "name": "Period 2: Python Space Academy",
+    "desc": "Python operators, functions, data structures, and live code playground.",
+    "domain": "PYTHON",
+    "teamCount": 2,
+    "teams": {
+      "1": {
+        "name": "Cyber Knights",
+        "roster": "David, Ethan, Mason",
+        "score": 0,
+        "perks": []
+      },
+      "2": {
+        "name": "Byte Force",
+        "roster": "Aiden, James, Ella",
+        "score": 0,
+        "perks": []
+      }
+    },
+    "lastModified": "10/27/2026"
+  },
+  {
+    "id": "prof_general_arena",
+    "name": "Period 3: Classroom Tournament",
+    "desc": "All-in-one suite combining ESL modules, Ronin Duel, Wheel & Dice, and Mystery Box.",
+    "domain": "ALL",
+    "teamCount": 2,
+    "teams": {
+      "1": {
+        "name": "Team Alpha",
+        "roster": "",
+        "score": 0,
+        "perks": []
+      },
+      "2": {
+        "name": "Team Omega",
+        "roster": "",
+        "score": 0,
+        "perks": []
+      }
+    },
+    "lastModified": "10/27/2026"
+  }
+]

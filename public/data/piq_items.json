@@ -1,0 +1,242 @@
+[
+  {
+    "text": "What's your first name?",
+    "pairAnswer": "My name is Nima.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "How do you spell your first name?",
+    "pairAnswer": "It is S-A-R-A.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "What's your last name?",
+    "pairAnswer": "My last name is Ahmadi.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "How old are you?",
+    "pairAnswer": "I am 14 years old.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "What do you do?",
+    "pairAnswer": "I am a student.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "Where do you live?",
+    "pairAnswer": "I live in Tehran.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "Where are you from?",
+    "pairAnswer": "I am from Iran.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "What's your phone number?",
+    "pairAnswer": "My phone number is 0912-345-6789.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "What's your favorite color?",
+    "pairAnswer": "My favorite color is red.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "How many brothers or sisters do you have?",
+    "pairAnswer": "I have one sister.",
+    "category": "Self",
+    "correct": true
+  },
+  {
+    "text": "My name is Nima.",
+    "pairQuestion": "What's your first name?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "It is S-A-R-A.",
+    "pairQuestion": "How do you spell your first name?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "My last name is Ahmadi.",
+    "pairQuestion": "What's your last name?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "I am 14 years old.",
+    "pairQuestion": "How old are you?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "I am a student.",
+    "pairQuestion": "What do you do?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "I live in Tehran.",
+    "pairQuestion": "Where do you live?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "I am from Iran.",
+    "pairQuestion": "Where are you from?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "My phone number is 0912-345-6789.",
+    "pairQuestion": "What's your phone number?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "My favorite color is red.",
+    "pairQuestion": "What's your favorite color?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "I have one sister.",
+    "pairQuestion": "How many brothers or sisters do you have?",
+    "category": "Self_Ans",
+    "correct": true
+  },
+  {
+    "text": "What's your father's first name?",
+    "pairAnswer": "My father's first name is Reza.",
+    "category": "Father",
+    "correct": true
+  },
+  {
+    "text": "What's his last name?",
+    "pairAnswer": "His last name is Talebi.",
+    "category": "Father",
+    "correct": true
+  },
+  {
+    "text": "Where does he live?",
+    "pairAnswer": "He lives in Tehran.",
+    "category": "Father",
+    "correct": true
+  },
+  {
+    "text": "Where is he from?",
+    "pairAnswer": "He is from Iran.",
+    "category": "Father",
+    "correct": true
+  },
+  {
+    "text": "What does he do?",
+    "pairAnswer": "He is a doctor.",
+    "category": "Father",
+    "correct": true
+  },
+  {
+    "text": "What's your mother's first name?",
+    "pairAnswer": "My mother's first name is Sara.",
+    "category": "Mother",
+    "correct": true
+  },
+  {
+    "text": "What's her last name?",
+    "pairAnswer": "Her last name is Javadi.",
+    "category": "Mother",
+    "correct": true
+  },
+  {
+    "text": "Where does she live?",
+    "pairAnswer": "She lives in Tehran.",
+    "category": "Mother",
+    "correct": true
+  },
+  {
+    "text": "Where is she from?",
+    "pairAnswer": "She is from Iran.",
+    "category": "Mother",
+    "correct": true
+  },
+  {
+    "text": "What does she do?",
+    "pairAnswer": "She is a housewife.",
+    "category": "Mother",
+    "correct": true
+  },
+  {
+    "text": "My father's first name is Reza.",
+    "pairQuestion": "What's your father's first name?",
+    "category": "Father_Ans",
+    "correct": true
+  },
+  {
+    "text": "His last name is Talebi.",
+    "pairQuestion": "What's his last name?",
+    "category": "Father_Ans",
+    "correct": true
+  },
+  {
+    "text": "He lives in Tehran.",
+    "pairQuestion": "Where does he live?",
+    "category": "Father_Ans",
+    "correct": true
+  },
+  {
+    "text": "He is from Iran.",
+    "pairQuestion": "Where is he from?",
+    "category": "Father_Ans",
+    "correct": true
+  },
+  {
+    "text": "He is a doctor.",
+    "pairQuestion": "What does he do?",
+    "category": "Father_Ans",
+    "correct": true
+  },
+  {
+    "text": "My mother's first name is Sara.",
+    "pairQuestion": "What's your mother's first name?",
+    "category": "Mother_Ans",
+    "correct": true
+  },
+  {
+    "text": "Her last name is Javadi.",
+    "pairQuestion": "What's her last name?",
+    "category": "Mother_Ans",
+    "correct": true
+  },
+  {
+    "text": "She lives in Tehran.",
+    "pairQuestion": "Where does she live?",
+    "category": "Mother_Ans",
+    "correct": true
+  },
+  {
+    "text": "She is from Iran.",
+    "pairQuestion": "Where is she from?",
+    "category": "Mother_Ans",
+    "correct": true
+  },
+  {
+    "text": "She is a housewife.",
+    "pairQuestion": "What does she do?",
+    "category": "Mother_Ans",
+    "correct": true
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "id": 1,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "He's a salesman.",
+    "answer": "What does he do?"
+  },
+  {
+    "id": 2,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2795 MAKE IT POSITIVE \u2705\n\nThey aren't my classmates.",
+    "answer": "They are my classmates."
+  },
+  {
+    "id": 3,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2795 MAKE IT POSITIVE \u2705\n\nHe isn't your brother.",
+    "answer": "He is your brother."
+  },
+  {
+    "id": 4,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2795 MAKE IT POSITIVE \u2705\n\nI'm not a teacher.",
+    "answer": "I am a teacher."
+  },
+  {
+    "id": 5,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2753 YES / NO \u2753\n\nShe is your mother.",
+    "answer": "Is she your mother?"
+  },
+  {
+    "id": 6,
+    "type": "powerup",
+    "golden": false,
+    "powerType": "gift",
+    "points": 20,
+    "title": "GIFT!",
+    "instruction": "Free 20 Points + Aegis Shield!",
+    "icon": "\ud83c\udf81"
+  },
+  {
+    "id": 7,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2753 YES / NO \u2753\n\nThey are your classmates.",
+    "answer": "Are they your classmates?"
+  },
+  {
+    "id": 8,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2753 YES / NO \u2753\n\nHe is your father.",
+    "answer": "Is he your father?"
+  },
+  {
+    "id": 9,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2753 YES / NO \u2753\n\nThis is your book.",
+    "answer": "Is this your book?"
+  },
+  {
+    "id": 10,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2753 WHO \ud83d\udc64\n\nShe is my aunt.",
+    "answer": "Who is she?"
+  },
+  {
+    "id": 11,
+    "type": "powerup",
+    "golden": false,
+    "powerType": "steal",
+    "points": 15,
+    "title": "PIRATE HEIST!",
+    "instruction": "Steal 15 Points from the opposing squad!",
+    "icon": "\ud83c\udff4\u200d\u2620\ufe0f"
+  },
+  {
+    "id": 12,
+    "type": "powerup",
+    "golden": false,
+    "powerType": "baam",
+    "points": -15,
+    "title": "BAAM!",
+    "instruction": "Oh no! Lose 15 Points!",
+    "icon": "\ud83d\udca5"
+  },
+  {
+    "id": 13,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2753 WHAT \ud83d\udcd8\n\nThis is a book.",
+    "answer": "What is this?"
+  },
+  {
+    "id": 14,
+    "type": "powerup",
+    "golden": false,
+    "powerType": "swap",
+    "points": 0,
+    "title": "QUANTUM SCORE SWAP!",
+    "instruction": "Swap total scores with the opposing squad!",
+    "icon": "\ud83d\udd04"
+  },
+  {
+    "id": 15,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "What's your nickname?",
+    "answer": "My nickname is Nim."
+  },
+  {
+    "id": 16,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\u2753 WHAT \ud83d\udcdb\n\nHis name is Ali.",
+    "answer": "What is his name?"
+  },
+  {
+    "id": 17,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd00 PUT IN ORDER\n\nyour / Is / this / father?",
+    "answer": "Is this your father?"
+  },
+  {
+    "id": 18,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd00 PUT IN ORDER\n\nshe / Who / is?",
+    "answer": "Who is she?"
+  },
+  {
+    "id": 19,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd00 PUT IN ORDER\n\nyour / What / name / is / mother's?",
+    "answer": "What is your mother's name?"
+  },
+  {
+    "id": 20,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd00 PUT IN ORDER\n\nthey / Are / classmates / your?",
+    "answer": "Are they your classmates?"
+  },
+  {
+    "id": 21,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd0d\u274c FIND THE MISTAKE\n\nShe are my friend.",
+    "answer": "She IS my friend."
+  },
+  {
+    "id": 22,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd0d\u274c FIND THE MISTAKE\n\nMy brother is a student. Her name is Reza.",
+    "answer": "HIS name is Reza."
+  },
+  {
+    "id": 23,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd0d\u274c FIND THE MISTAKE\n\nThey is my parents.",
+    "answer": "They ARE my parents."
+  },
+  {
+    "id": 24,
+    "type": "question",
+    "golden": false,
+    "points": 20,
+    "timeLimit": 10,
+    "question": "\ud83d\udd0d\u274c FIND THE MISTAKE\n\nIs he your sister?",
+    "answer": "Is SHE your sister?"
+  },
+  {
+    "id": 25,
+    "type": "powerup",
+    "golden": false,
+    "powerType": "gift",
+    "points": 15,
+    "title": "BONUS GIFT!",
+    "instruction": "Sweet! +15 Points & 2x Boost Perk!",
+    "icon": "\ud83c\udf80"
+  },
+  {
+    "id": 101,
+    "type": "question",
+    "golden": true,
+    "points": 30,
+    "timeLimit": 20,
+    "question": "\u2b50 GOLDEN \u2b50\n\n\ud83d\udcdd FILL IN THE BLANKS\n\nThis is ____ book.\nThat is ____ bag.\nThey ____ ____ classmates.",
+    "answer": "my, your, are, our"
+  },
+  {
+    "id": 102,
+    "type": "question",
+    "golden": true,
+    "points": 30,
+    "timeLimit": 30,
+    "question": "\u2b50 GOLDEN \u2b50\n\n\ud83d\udde3\ufe0f SAY YOUR LECTURE (Pre-T2)",
+    "answer": "You can get max 2 helps."
+  },
+  {
+    "id": 103,
+    "type": "question",
+    "golden": true,
+    "points": 30,
+    "timeLimit": 20,
+    "question": "\u2b50 GOLDEN \u2b50\n\n\ud83d\udd0d\u274c FIND 3 MISTAKES\n\nThey is my parents.\nHer names are Sara and Ali.\nIs he your sister?",
+    "answer": "They ARE my parents.\nTHEIR names are Sara and Ali.\nIs SHE your sister?"
+  },
+  {
+    "id": 104,
+    "type": "question",
+    "golden": true,
+    "points": 30,
+    "timeLimit": 30,
+    "question": "\u2b50 GOLDEN \u2b50\n\n\ud83d\udde3\ufe0f SAY YOUR LECTURE (Pre-T1)",
+    "answer": "You can get max 2 helps."
+  }
+]

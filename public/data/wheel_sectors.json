@@ -1,0 +1,74 @@
+[
+  {
+    "label": "+35 Jackpot",
+    "pts": 35,
+    "color": "#ffd966",
+    "action": "points"
+  },
+  {
+    "label": "−20 Hazard",
+    "pts": -20,
+    "color": "#ff4747",
+    "action": "points"
+  },
+  {
+    "label": "⚡ 2x Boost",
+    "pts": 0,
+    "color": "#00f0ff",
+    "action": "perk_2x"
+  },
+  {
+    "label": "🎁 Mystery (+25)",
+    "pts": 25,
+    "color": "#ff5e9c",
+    "action": "points"
+  },
+  {
+    "label": "🔄 Turn Swap",
+    "pts": 0,
+    "color": "#a06bff",
+    "action": "swap_turn"
+  },
+  {
+    "label": "🎲 Roll Dice!",
+    "pts": 0,
+    "color": "#4cff4c",
+    "action": "roll_dice"
+  },
+  {
+    "label": "💣 5s Bomb",
+    "pts": 0,
+    "color": "#ff8800",
+    "action": "bomb"
+  },
+  {
+    "label": "🛡️ Aegis Shield",
+    "pts": 0,
+    "color": "#00f0ff",
+    "action": "shield"
+  },
+  {
+    "label": "+20 Boost",
+    "pts": 20,
+    "color": "#ffd966",
+    "action": "points"
+  },
+  {
+    "label": "💥 Bankrupt (-25)",
+    "pts": -25,
+    "color": "#d60000",
+    "action": "points"
+  },
+  {
+    "label": "⭐ Star (+30)",
+    "pts": 30,
+    "color": "#ffd966",
+    "action": "points"
+  },
+  {
+    "label": "❓ Challenge (+20)",
+    "pts": 20,
+    "color": "#55ff33",
+    "action": "challenge"
+  }
+]

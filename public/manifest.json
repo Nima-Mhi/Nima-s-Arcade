@@ -1,0 +1,10 @@
+{
+  "name": "Nima's Arcade · Master Classroom Suite",
+  "short_name": "Nima's Arcade",
+  "description": "100% Offline-Ready Master Classroom Arcade Suite with 22+ Interactive Modules and Rust/Wasm + Three.js 3D Space Simulation",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050714",
+  "theme_color": "#050714",
+  "icons": []
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "sa1",
+    "type": "yes_no",
+    "base": "She is your mother.",
+    "task": "\u2753 TRANSFORM TO YES / NO QUESTION",
+    "target": "Is she your mother?",
+    "tokens": [
+      "Is",
+      "she",
+      "your",
+      "mother?"
+    ]
+  },
+  {
+    "id": "sa2",
+    "type": "negative",
+    "base": "They aren't my classmates.",
+    "task": "\u2795 TRANSFORM TO POSITIVE STATEMENT",
+    "target": "They are my classmates.",
+    "tokens": [
+      "They",
+      "are",
+      "my",
+      "classmates."
+    ]
+  },
+  {
+    "id": "sa3",
+    "type": "wh_question",
+    "base": "He is a doctor.",
+    "task": "\ud83d\udc64 ASK A 'WHAT' OCCUPATION QUESTION",
+    "target": "What does he do?",
+    "tokens": [
+      "What",
+      "does",
+      "he",
+      "do?"
+    ]
+  },
+  {
+    "id": "sa4",
+    "type": "negative",
+    "base": "She lives in Tehran.",
+    "task": "\u2796 TRANSFORM TO NEGATIVE SENTENCE",
+    "target": "She does not live in Tehran.",
+    "tokens": [
+      "She",
+      "does",
+      "not",
+      "live",
+      "in",
+      "Tehran."
+    ]
+  },
+  {
+    "id": "sa5",
+    "type": "inversion",
+    "base": "I have witnessed such a breathtaking performance.",
+    "task": "\ud83d\udd00 C1 NEGATIVE INVERSION (START WITH 'NEVER')",
+    "target": "Never have I witnessed such a breathtaking performance.",
+    "tokens": [
+      "Never",
+      "have",
+      "I",
+      "witnessed",
+      "such",
+      "a",
+      "breathtaking",
+      "performance."
+    ]
+  },
+  {
+    "id": "sa6",
+    "type": "conditional",
+    "base": "If she studied harder, she would pass.",
+    "task": "\u23ea SHIFT TO THIRD CONDITIONAL (PAST REGRET)",
+    "target": "If she had studied harder, she would have passed.",
+    "tokens": [
+      "If",
+      "she",
+      "had",
+      "studied",
+      "harder,",
+      "she",
+      "would",
+      "have",
+      "passed."
+    ]
+  },
+  {
+    "id": "sa7",
+    "type": "passive",
+    "base": "The city council constructed a new bridge.",
+    "task": "\ud83d\udd04 CONVERT TO PASSIVE VOICE",
+    "target": "A new bridge was constructed by the city council.",
+    "tokens": [
+      "A",
+      "new",
+      "bridge",
+      "was",
+      "constructed",
+      "by",
+      "the",
+      "city",
+      "council."
+    ]
+  },
+  {
+    "id": "sa8",
+    "type": "subjunctive",
+    "base": "My older sister is bossy.",
+    "task": "\u2728 SUBJUNCTIVE WISH (USE 'WERE')",
+    "target": "I wish my older sister were less bossy.",
+    "tokens": [
+      "I",
+      "wish",
+      "my",
+      "older",
+      "sister",
+      "were",
+      "less",
+      "bossy."
+    ]
+  }
+]
