@@ -886,25 +886,25 @@
     .pirate-compass-ring {
       display: none;
       position: absolute;
-      width: 34vmin; height: 34vmin;
+      width: 36vmin; height: 36vmin;
       border-radius: 50%;
-      border: 2.5px dashed rgba(240, 196, 77, 0.72);
-      box-shadow: 0 0 32px rgba(240, 196, 77, 0.35), inset 0 0 24px rgba(45, 212, 191, 0.22);
+      border: 3.5px dashed rgba(251, 191, 36, 0.88);
+      box-shadow: 0 0 36px rgba(240, 196, 77, 0.45), inset 0 0 28px rgba(45, 212, 191, 0.3);
       pointer-events: none;
       opacity: 0;
     }
     .pirate-compass-ring.inner {
-      width: 24vmin; height: 24vmin;
-      border: 2px solid rgba(45, 212, 191, 0.62);
+      width: 25vmin; height: 25vmin;
+      border: 2.5px solid rgba(45, 212, 191, 0.78);
     }
     .scene-transition-overlay.pirates-voyage .pirate-compass-ring {
       display: block;
     }
     .scene-transition-overlay.pirates-voyage.active .pirate-compass-ring {
-      animation: pirateCompassSpin 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pirateCompassSpin 1.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .scene-transition-overlay.pirates-voyage.active .pirate-compass-ring.inner {
-      animation: pirateCompassSpinReverse 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pirateCompassSpinReverse 1.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes pirateCompassSpin {
       0% { transform: scale(0.55) rotate(-45deg); opacity: 0; }
@@ -13464,7 +13464,7 @@ const App = (function() {
           : "⚓ SETTING SAIL · HARBOR VOYAGE";
       }
 
-      // At 560ms, swap view cleanly while 3D camera glides smoothly into position
+      // At 660ms, swap view cleanly while 3D camera glides smoothly into position
       transitionMidTimer = setTimeout(() => {
         transitionMidTimer = null;
         const fn = pendingMidpointFn;
@@ -13477,20 +13477,20 @@ const App = (function() {
           document.body.classList.remove("pirates-voyage-active");
           overlay.classList.add("fade-out");
         }
-      }, 560);
+      }, 660);
 
-      // At 960ms, finalize transition
+      // At 1160ms, finalize transition
       transitionEndTimer = setTimeout(() => {
         transitionEndTimer = null;
         document.body.classList.remove("pirates-voyage-active");
         overlay.classList.remove("active", "fade-out", "space-hyperjump", "pirates-voyage");
         isTransitioning = false;
-      }, 960);
+      }, 1160);
 
       // Safety watchdog
       transitionWatchdogTimer = setTimeout(() => {
         flushSceneTransition();
-      }, 1350);
+      }, 1600);
     } else if (isSpaceTheme) {
       // NEW INTENSIFIED HYPERJUMP TRANSITION (Unique to Space Theme)
       if (window.Space3DEngine && typeof window.Space3DEngine.triggerHyperjump === "function") {
