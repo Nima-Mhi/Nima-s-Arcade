@@ -126,11 +126,11 @@ Nima's Arcade was developed in stages. Its backbone was written in separate Pyth
 └── LICENSE                    # Apache License 2.0
 ```
 
-## Share feedback and classroom photos
+## Using Nima's Arcade in your classroom?
 
-I'd be thrilled to hear how you're using Nima's Arcade. If you try it with your class, please send a photo of the app in action and your students enjoying it. Suggestions, feature ideas, and bug reports are welcome too.
+I'd love to see how it fits into your lessons! Feel free to share a photo of your screen, smartboard, or classroom setup in action—or just send over your feedback, feature ideas, and bug reports.
 
-Please make sure you have the appropriate permission before emailing photos that identify students.
+> **Privacy note:** If you share a photo, please make sure no students are identifiable unless you have explicit permission to share them.
 
 **Contact:** [contact.nimamhi@gmail.com](mailto:contact.nimamhi@gmail.com)
 
