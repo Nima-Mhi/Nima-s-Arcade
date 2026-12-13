@@ -270,6 +270,9 @@ export class PirateBackgroundController {
   private wakeRibbons: THREE.Mesh[] = [];
   private cannonFlashes: THREE.Mesh[] = [];
   private jollyRogerFlag!: THREE.Mesh;
+  private mastPennants: THREE.Mesh[] = [];
+  private cloudInstanced: THREE.InstancedMesh | null = null;
+  private cloudCount = 12;
 
   private lighthouseHeadGroup!: THREE.Group;
   private lighthouseBeamCone!: THREE.Mesh;
@@ -283,6 +286,11 @@ export class PirateBackgroundController {
   private currentSeaState: PirateSeaStateId = 'lagoon';
   private currentCameraPreset: PirateCameraPresetId = 'horizon';
   private sailSpeed = 1.0;
+  private smoothedSailSpeed = 1.0;
+  private shipHeaveY = 0.25;
+  private shipPitchX = 0;
+  private shipRollZ = 0;
+  private shipYawY = -Math.PI * 0.68;
   private zenMode = false;
   private dockCollapsed = false;
   private paused = true;
@@ -468,6 +476,31 @@ export class PirateBackgroundController {
     this.sunOrbMesh = new THREE.Mesh(new THREE.SphereGeometry(3.4, 24, 18), this.sunOrbMat);
     this.sunOrbMesh.position.set(preset.sunPos[0] * 2.2, preset.sunPos[1] * 1.45, preset.sunPos[2] * 2.3);
     this.scene.add(this.sunOrbMesh);
+
+    // Distant Layered Cumulus Horizon Clouds
+    const cloudMat = new THREE.MeshBasicMaterial({
+      color: 0xf8fafc,
+      transparent: true,
+      opacity: 0.74,
+    });
+    this.cloudInstanced = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(3.6, 1), cloudMat, this.cloudCount);
+    const rng = createDeterministicRng(733);
+    for (let i = 0; i < this.cloudCount; i++) {
+      const ang = -Math.PI * 0.92 + (i / (this.cloudCount - 1)) * Math.PI * 0.84;
+      const dist = 76 + (i % 3) * 14;
+      this.dummyObj.position.set(
+        Math.cos(ang) * dist,
+        17 + (i % 4) * 3.8 + rng() * 2.5,
+        Math.sin(ang) * dist - 14
+      );
+      this.dummyObj.rotation.set(0, rng() * Math.PI, 0);
+      this.dummyObj.scale.set(2.4 + rng() * 1.4, 0.72 + rng() * 0.35, 1.15 + rng() * 0.5);
+      this.dummyObj.updateMatrix();
+      this.cloudInstanced.setMatrixAt(i, this.dummyObj.matrix);
+    }
+    this.cloudInstanced.instanceMatrix.needsUpdate = true;
+    this.cloudInstanced.computeBoundingSphere();
+    this.scene.add(this.cloudInstanced);
   }
 
   private buildOceanSurface(preset: typeof PIRATE_SEA_PRESETS.lagoon): void {
@@ -746,7 +779,24 @@ export class PirateBackgroundController {
     this.jollyRogerFlag.add(flagSkull, flagSkullBack, boneA, boneB);
     this.galleonRoot.add(this.jollyRogerFlag);
 
-    // 4. Broadside Cannons + Muzzle Flash Meshes + Stern/Bow Lanterns
+    // Foremast & Mizzen Red-Gold Swallowtail Pennants
+    const pennantMat = new THREE.MeshStandardMaterial({
+      color: 0xb91c1c,
+      roughness: 0.72,
+      side: THREE.DoubleSide,
+    });
+    for (const [py, pz, pw] of [
+      [8.85, -2.9, 1.15],
+      [8.82, 3.4, 0.95],
+    ]) {
+      const pennant = new THREE.Mesh(new THREE.ConeGeometry(0.19, pw, 3), pennantMat);
+      pennant.rotation.x = Math.PI / 2;
+      pennant.position.set(0, py, pz + pw * 0.45);
+      this.galleonRoot.add(pennant);
+      this.mastPennants.push(pennant);
+    }
+
+    // 4. Broadside Cannons + Wooden Gun Carriages + Muzzle Flash Meshes
     const flashMat = new THREE.MeshBasicMaterial({
       color: 0xffb347,
       transparent: true,
@@ -762,6 +812,11 @@ export class PirateBackgroundController {
         cannon.rotation.z = side * (Math.PI / 2);
         cannon.position.set(side * 2.18, 1.38, cz);
         this.galleonRoot.add(cannon);
+
+        // Oak Gun Carriage on deck behind cannon
+        const carriage = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.22, 0.36), hullWoodMat);
+        carriage.position.set(side * 1.62, 1.72, cz);
+        this.galleonRoot.add(carriage);
 
         const flash = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), flashMat);
         flash.scale.set(1.5, 0.9, 0.9);
@@ -868,35 +923,54 @@ export class PirateBackgroundController {
     cliffB.position.set(-4.6, 1.3, 0.8);
     cove.add(cliffB);
 
-    // Timber Dock Pier & Pilings extending into turquoise lagoon (clear of Galleon hull)
-    for (let px = 4.0; px <= 7.2; px += 1.55) {
-      const piling = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 2.8, 8), chestWoodMat);
-      piling.position.set(px, 0.2, 3.3);
-      cove.add(piling);
+    // Timber Dock Pier & Pilings extending from sandy shore out into turquoise lagoon (clear of Galleon hull)
+    for (const px of [8.2, 9.7, 11.2]) {
+      for (const pz of [2.65, 3.95]) {
+        const piling = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 2.9, 8), chestWoodMat);
+        piling.position.set(px, 0.2, pz);
+        cove.add(piling);
+      }
     }
-    const jetty = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.18, 1.55), chestWoodMat);
-    jetty.position.set(5.3, 1.25, 3.3);
+    const jetty = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.18, 1.65), chestWoodMat);
+    jetty.position.set(9.6, 1.38, 3.3);
     jetty.castShadow = !this.isSoftwareGl;
     cove.add(jetty);
 
-    // Two Banded Treasure Chests + Piles of Gold Doubloons grounded flush on beach sand
-    for (const [cx, cz, ry] of [
+    // Two Banded Treasure Chests (one ajar with glowing jewels & gold) + Piles of Gold Doubloons
+    const gemRubyMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.18, metalness: 0.2 });
+    const gemEmeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.18, metalness: 0.2 });
+    for (const [idx, [cx, cz, ry]] of [
       [3.55, 1.15, 0.35],
       [2.85, 3.45, -0.45],
-    ]) {
+    ].entries()) {
       const cy = sampleBeachLocalHeight(cx, cz) + 0.22;
       const chest = new THREE.Group();
       chest.position.set(cx, cy, cz);
       chest.rotation.y = ry;
       const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.52, 0.64), chestWoodMat);
+      const lidPivot = new THREE.Group();
+      lidPivot.position.set(0, 0.26, -0.32);
+      if (idx === 0) lidPivot.rotation.x = -0.68; // Primary chest cracked open revealing gold & gems
       const lid = new THREE.Mesh(
         new THREE.CylinderGeometry(0.32, 0.32, 0.95, 10, 1, false, 0, Math.PI),
         chestWoodMat
       );
       lid.rotation.z = Math.PI / 2;
-      lid.position.y = 0.26;
+      lid.position.set(0, 0, 0.32);
       const trimBand = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.12, 0.68), goldMat);
-      chest.add(base, lid, trimBand);
+      lidPivot.add(lid);
+      chest.add(base, lidPivot, trimBand);
+
+      if (idx === 0) {
+        const lootPile = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), goldMat);
+        lootPile.scale.set(1.3, 0.45, 0.9);
+        lootPile.position.set(0, 0.26, 0.02);
+        const ruby = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), gemRubyMat);
+        ruby.position.set(-0.18, 0.38, 0.08);
+        const emerald = new THREE.Mesh(new THREE.OctahedronGeometry(0.1, 0), gemEmeraldMat);
+        emerald.position.set(0.19, 0.37, 0.06);
+        chest.add(lootPile, ruby, emerald);
+      }
       cove.add(chest);
     }
     // Gold coin mounds beside chests
@@ -907,6 +981,61 @@ export class PirateBackgroundController {
       const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.14, 10), goldMat);
       coin.position.set(coinX, coinY, coinZ);
       cove.add(coin);
+    }
+
+    // Driftwood "X Marks the Spot" Treasure Signpost & Tide-line Shoreline Stones
+    const signX = 4.35;
+    const signZ = 0.45;
+    const signY = sampleBeachLocalHeight(signX, signZ);
+    const signGrp = new THREE.Group();
+    signGrp.position.set(signX, signY - 0.05, signZ);
+    signGrp.rotation.y = -0.35;
+    const signPost = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.35, 7), palmTrunkMat);
+    signPost.position.y = 0.66;
+    const signBoard = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.26, 0.07), chestWoodMat);
+    signBoard.position.set(0.08, 1.15, 0.04);
+    signBoard.rotation.z = -0.14;
+    const xBarA = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.05, 0.09), gemRubyMat);
+    xBarA.position.set(0.08, 1.15, 0.045);
+    xBarA.rotation.z = 0.65;
+    const xBarB = xBarA.clone();
+    xBarB.rotation.z = -0.65;
+    signGrp.add(signPost, signBoard, xBarA, xBarB);
+    cove.add(signGrp);
+
+    // Tropical Ground Fern Clusters & Tide-Pool Shoreline Rocks on Island
+    for (const [fx, fz] of [
+      [-1.1, -0.45],
+      [-2.3, 1.2],
+      [1.8, -1.5],
+      [-0.4, -2.1],
+      [3.6, -0.8],
+    ]) {
+      const fy = sampleBeachLocalHeight(fx, fz);
+      const bush = new THREE.Group();
+      bush.position.set(fx, fy - 0.04, fz);
+      for (let b = 0; b < 5; b++) {
+        const blade = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.65, 5), frondMat);
+        const ang = (b / 5) * Math.PI * 2;
+        blade.rotation.z = -0.78;
+        blade.rotation.y = ang;
+        blade.position.set(Math.cos(ang) * 0.22, 0.24, Math.sin(ang) * 0.22);
+        bush.add(blade);
+      }
+      cove.add(bush);
+    }
+
+    for (const [rx, rz, rs] of [
+      [-7.2, 2.5, 0.65],
+      [-4.2, 6.1, 0.58],
+      [6.4, -3.8, 0.72],
+      [7.8, -0.6, 0.55],
+    ]) {
+      const ry = sampleBeachLocalHeight(rx, rz);
+      const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(rs, 0), cliffMat);
+      stone.scale.set(1.25, 0.62, 1.0);
+      stone.position.set(rx, ry, rz);
+      cove.add(stone);
     }
 
     // 4 Curved Tropical Palm Trees grounded on beach dome height
@@ -1030,6 +1159,22 @@ export class PirateBackgroundController {
     this.lighthouseHeadGroup.add(this.lighthouseSpotLight);
 
     islet.add(this.lighthouseHeadGroup);
+
+    // Lighthouse Keeper's Whitewashed Stone Cottage + Glowing Amber Window
+    const hutBody = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.45, 1.8), masonryMat);
+    hutBody.position.set(-2.05, 1.45, 0.9);
+    hutBody.rotation.y = 0.35;
+    const hutRoof = new THREE.Mesh(new THREE.ConeGeometry(1.65, 1.05, 4), crimsonBandMat);
+    hutRoof.position.set(-2.05, 2.68, 0.9);
+    hutRoof.rotation.y = Math.PI / 4 + 0.35;
+    const hutWin = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.45, 0.45),
+      new THREE.MeshBasicMaterial({ color: 0xffd275 })
+    );
+    hutWin.position.set(-1.3, 1.55, 1.62);
+    hutWin.rotation.y = 0.35;
+    islet.add(hutBody, hutRoof, hutWin);
+
     this.scene.add(islet);
   }
 
@@ -1321,13 +1466,13 @@ export class PirateBackgroundController {
             const choreo = PIRATE_MODULE_CHOREOGRAPHY[viewId];
             if (choreo) {
               if (choreo.seaState && choreo.seaState !== this.currentSeaState) {
-                this.setSeaState(choreo.seaState);
+                this.setSeaState(choreo.seaState, false, true);
               }
               if (choreo.camera) {
-                this.setCameraPreset(choreo.camera, false);
+                this.setCameraPreset(choreo.camera, false, true);
               }
               if (typeof choreo.sailSpeed === 'number') {
-                this.setSailSpeed(choreo.sailSpeed);
+                this.setSailSpeed(choreo.sailSpeed, true);
               }
               this.triggerVoyageTransition(1.65);
             }
@@ -1370,7 +1515,7 @@ export class PirateBackgroundController {
     this.notifyListeners();
   }
 
-  public setSeaState(seaId: PirateSeaStateId, immediate = false): void {
+  public setSeaState(seaId: PirateSeaStateId, immediate = false, skipRender = false): void {
     const preset = PIRATE_SEA_PRESETS[seaId];
     if (!preset) return;
     this.currentSeaState = seaId;
@@ -1399,11 +1544,11 @@ export class PirateBackgroundController {
     this.shipLanternLightB.intensity = preset.lanternIntensity * 0.75;
     this.lighthouseSpotLight.intensity = preset.beaconIntensity;
 
-    this.renderImmediate();
+    if (!skipRender) this.renderImmediate();
     this.notifyListeners();
   }
 
-  public setCameraPreset(presetId: PirateCameraPresetId, immediate = false): void {
+  public setCameraPreset(presetId: PirateCameraPresetId, immediate = false, skipRender = false): void {
     const pose = PIRATE_CAMERA_PRESETS[presetId];
     if (!pose) return;
     this.currentCameraPreset = presetId;
@@ -1421,19 +1566,19 @@ export class PirateBackgroundController {
       this.camera.fov = pose.fov;
       this.camera.updateProjectionMatrix();
     }
-    this.renderImmediate();
+    if (!skipRender) this.renderImmediate();
     this.notifyListeners();
   }
 
-  public setSailSpeed(speed: number): void {
+  public setSailSpeed(speed: number, skipRender = false): void {
     this.sailSpeed = Math.max(0.2, Math.min(3.5, speed));
-    this.renderImmediate();
+    if (!skipRender) this.renderImmediate();
     this.notifyListeners();
   }
 
   public triggerVoyageTransition(strength = 1.8): void {
-    this.voyageSurge = Math.min(3.2, Math.max(this.voyageSurge, strength));
-    this.broadsideImpulse = Math.min(2.4, Math.max(this.broadsideImpulse, strength * 0.45));
+    // Purely smooth camera & wind breeze surge—never shake or jolt the ship hull
+    this.voyageSurge = Math.min(2.4, Math.max(this.voyageSurge, strength));
     this.renderImmediate();
   }
 
@@ -1520,8 +1665,9 @@ export class PirateBackgroundController {
   private updateSimulation(dt: number): void {
     const safeDt = Math.min(0.1, Math.max(0.001, dt));
     const preset = PIRATE_SEA_PRESETS[this.currentSeaState];
-    this.voyageSurge = dampValue(this.voyageSurge, 0, 2.4, safeDt);
-    const effectiveSpeed = preset.waveSpeed * (0.7 + this.sailSpeed * 0.35 + this.voyageSurge * 0.65);
+    this.voyageSurge = dampValue(this.voyageSurge, 0, 2.6, safeDt);
+    this.smoothedSailSpeed = dampValue(this.smoothedSailSpeed, this.sailSpeed, 3.0, safeDt);
+    const effectiveSpeed = preset.waveSpeed * (0.72 + this.smoothedSailSpeed * 0.28 + this.voyageSurge * 0.16);
 
     this.elapsedTime += safeDt * effectiveSpeed;
     this.broadsideImpulse = dampValue(this.broadsideImpulse, 0, 2.2, safeDt);
@@ -1570,26 +1716,34 @@ export class PirateBackgroundController {
     this.oceanUniforms.uTime.value = this.elapsedTime;
     this.oceanUniforms.uAmp.value = dampValue(
       this.oceanUniforms.uAmp.value,
-      preset.waveAmplitude + Math.min(0.45, this.broadsideImpulse * 0.1),
-      4.5,
+      preset.waveAmplitude + Math.min(0.35, this.broadsideImpulse * 0.08),
+      3.8,
       safeDt
     );
 
-    // Update Galleon buoyancy pitch/roll/heave
+    // Update Galleon buoyancy smoothly with exponential damping (no snap/wobble on sea/transition shifts)
     const shipPose = sampleShipPose(
       this.elapsedTime,
-      this.sailSpeed + this.voyageSurge * 0.6,
-      preset.waveAmplitude,
+      this.smoothedSailSpeed,
+      this.oceanUniforms.uAmp.value,
       this.broadsideImpulse
     );
-    this.galleonRoot.position.y = shipPose.heaveY;
-    this.galleonRoot.rotation.x = shipPose.pitchX;
-    this.galleonRoot.rotation.z = shipPose.rollZ;
-    this.galleonRoot.rotation.y = -Math.PI * 0.68 + shipPose.yawSwayY;
+    this.shipHeaveY = dampValue(this.shipHeaveY, shipPose.heaveY, 4.2, safeDt);
+    this.shipPitchX = dampValue(this.shipPitchX, shipPose.pitchX, 4.2, safeDt);
+    this.shipRollZ = dampValue(this.shipRollZ, shipPose.rollZ, 4.2, safeDt);
+    this.shipYawY = dampValue(this.shipYawY, -Math.PI * 0.68 + shipPose.yawSwayY, 4.2, safeDt);
 
-    // Jolly Roger flag flutter
-    this.jollyRogerFlag.rotation.y =
-      Math.PI / 2 + Math.sin(this.elapsedTime * 5.2 * (preset.windStrength + this.voyageSurge * 0.4)) * 0.18;
+    this.galleonRoot.position.y = this.shipHeaveY;
+    this.galleonRoot.rotation.x = this.shipPitchX;
+    this.galleonRoot.rotation.z = this.shipRollZ;
+    this.galleonRoot.rotation.y = this.shipYawY;
+
+    // Jolly Roger flag & masthead pennants flutter
+    const flagFlutter = Math.sin(this.elapsedTime * 5.0 * (preset.windStrength + this.voyageSurge * 0.25)) * 0.16;
+    this.jollyRogerFlag.rotation.y = Math.PI / 2 + flagFlutter;
+    for (let i = 0; i < this.mastPennants.length; i++) {
+      this.mastPennants[i].rotation.z = Math.sin(this.elapsedTime * 5.8 + i * 1.4) * 0.18;
+    }
 
     // Stern sea-foam wake ribbons
     for (let i = 0; i < this.wakeRibbons.length; i++) {

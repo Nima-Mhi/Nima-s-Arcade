@@ -1395,6 +1395,22 @@ test('3D Pirates Archipelago presets, ocean wave harmonics, and Galleon buoyancy
   assert.ok(Math.abs(idlePose.pitchX) < 0.35 && Math.abs(idlePose.rollZ) < 0.35, 'Galleon tilt must stay comfortable and realistic');
   assert.ok(broadsidePose.wakeBoost > idlePose.wakeBoost, 'Higher sail speed + broadside surge must increase stern wake boost');
 
+  // Regression guard: late-session speed/surge transitions at t=120s must remain smooth (never scrub wave phase backward)
+  const preTrans = sampleShipPose(120.0, 0.9, 0.48, 0);
+  const midTrans = sampleShipPose(120.05, 1.9, 0.55, 0.25);
+  assert.ok(
+    Math.abs(midTrans.pitchX - preTrans.pitchX) < 0.045,
+    `Ship pitch jumped during transition: ${preTrans.pitchX} -> ${midTrans.pitchX}`
+  );
+  assert.ok(
+    Math.abs(midTrans.rollZ - preTrans.rollZ) < 0.045,
+    `Ship roll jumped during transition: ${preTrans.rollZ} -> ${midTrans.rollZ}`
+  );
+  assert.ok(
+    Math.abs(midTrans.heaveY - preTrans.heaveY) < 0.08,
+    `Ship heave jumped during transition: ${preTrans.heaveY} -> ${midTrans.heaveY}`
+  );
+
   // Pirates theme also renders 3D Dojo and Football Stadium stages cleanly
   assert.equal(shouldRender3DArenaStage('pirates', 'viewRaidBoss'), 'dojo');
   assert.equal(shouldRender3DArenaStage('pirates', 'viewFootballArena'), 'football');
@@ -1436,6 +1452,7 @@ test('3D Pirates Theme integrates cleanly with UI, sound synthesis, voyage trans
   const appTsx = fs.readFileSync(path.resolve(process.cwd(), 'src', 'App.tsx'), 'utf8');
   const swJs = fs.readFileSync(path.resolve(process.cwd(), 'public', 'sw.js'), 'utf8');
   const pirateCtrl = fs.readFileSync(path.resolve(process.cwd(), 'src', 'three', 'PirateBackgroundController.ts'), 'utf8');
+  const pirateProps = fs.readFileSync(path.resolve(process.cwd(), 'src', 'three', 'pirateCrewAndProps.ts'), 'utf8');
   const pkg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8'));
 
   assert.ok(appTsx.includes('Pirates3DEngine'), 'src/App.tsx must expose window.Pirates3DEngine');
@@ -1445,6 +1462,10 @@ test('3D Pirates Theme integrates cleanly with UI, sound synthesis, voyage trans
 
   assert.ok(pirateCtrl.includes('populatePirateCrewAndCampfire'), 'PirateBackgroundController must populate animated crew & shore campfire');
   assert.ok(pirateCtrl.includes('triggerVoyageTransition'), 'PirateBackgroundController must expose triggerVoyageTransition()');
+  assert.ok(pirateCtrl.includes('cloudInstanced'), 'PirateBackgroundController must include layered horizon clouds');
+  assert.ok(pirateCtrl.includes('mastPennants'), 'PirateBackgroundController must include animated masthead pennants');
+  assert.ok(pirateProps.includes('addRailRun'), 'pirateCrewAndProps must build quarterdeck and stern timber railings');
+  assert.ok(pirateProps.includes('fishRod'), 'pirateCrewAndProps must add dock fishing rod & coastal props');
 
   assert.ok(html.includes('body.theme-pirates #btn3DSpaceNav'), 'Pirates theme must hide #btn3DSpaceNav');
   assert.ok(html.includes('body:not(.theme-pirates) #btn3DPirateNav'), 'Non-Pirate themes must hide #btn3DPirateNav');

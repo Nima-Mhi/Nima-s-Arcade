@@ -258,6 +258,8 @@ export interface PirateShipPose {
 
 /**
  * Computes buoyant pitch, roll, heave, and wake surge for the composite Galleon hull.
+ * Important: evaluates ocean height at monotonic `time` (never `time * sailSpeed`)
+ * so changing sailSpeed or firing voyage transitions never scrubs wave phase backward.
  */
 export function sampleShipPose(
   time: number,
@@ -266,22 +268,25 @@ export function sampleShipPose(
   swellImpulse = 0
 ): PirateShipPose {
   const spd = Math.max(0.15, Math.min(3.5, sailSpeed));
-  const t = time * (0.75 + spd * 0.38);
-  const waveCenter = sampleOceanHeight(0, 0, time * spd, amplitude, swellImpulse);
-  const waveFore = sampleOceanHeight(0, -4.5, time * spd, amplitude, swellImpulse);
-  const waveAft = sampleOceanHeight(0, 4.5, time * spd, amplitude, swellImpulse);
-  const wavePort = sampleOceanHeight(-2.4, 0, time * spd, amplitude, swellImpulse);
-  const waveStbd = sampleOceanHeight(2.4, 0, time * spd, amplitude, swellImpulse);
+  const safeAmp = Math.max(0.05, Math.min(1.25, amplitude));
+  const calmSwell = Math.min(1.6, Math.max(0, swellImpulse));
+  const waveCenter = sampleOceanHeight(0, 0, time, safeAmp, calmSwell * 0.45);
+  const waveFore = sampleOceanHeight(0, -4.5, time, safeAmp, calmSwell * 0.45);
+  const waveAft = sampleOceanHeight(0, 4.5, time, safeAmp, calmSwell * 0.45);
+  const wavePort = sampleOceanHeight(-2.4, 0, time, safeAmp, calmSwell * 0.45);
+  const waveStbd = sampleOceanHeight(2.4, 0, time, safeAmp, calmSwell * 0.45);
 
-  const pitchFromWaves = Math.atan2(waveFore - waveAft, 9.0) * 0.72;
-  const rollFromWaves = Math.atan2(wavePort - waveStbd, 4.8) * 0.55;
-  const impulseKick = Math.sin(time * 9.0) * Math.min(0.08, Math.max(0, swellImpulse) * 0.018);
+  const pitchFromWaves = Math.atan2(waveFore - waveAft, 9.0) * 0.62;
+  const rollFromWaves = Math.atan2(wavePort - waveStbd, 4.8) * 0.44;
+  // Smooth planing trim when sailing faster, plus slow broadside heel (never high-frequency jitter)
+  const bowTrim = -Math.min(0.028, Math.max(0, spd - 0.8) * 0.011);
+  const broadsideHeel = Math.sin(time * 2.1) * Math.min(0.045, calmSwell * 0.022);
 
   return {
-    heaveY: waveCenter * 0.82 + 0.14,
-    pitchX: pitchFromWaves + Math.sin(t * 0.9) * 0.025 + impulseKick,
-    rollZ: rollFromWaves + Math.cos(t * 0.72) * 0.042,
-    yawSwayY: Math.sin(t * 0.42) * 0.045,
-    wakeBoost: 1 + spd * 0.35 + Math.min(2.2, Math.max(0, swellImpulse) * 0.45),
+    heaveY: waveCenter * 0.78 + 0.14,
+    pitchX: pitchFromWaves + Math.sin(time * 0.78) * 0.018 + bowTrim,
+    rollZ: rollFromWaves + Math.cos(time * 0.64) * 0.032 + broadsideHeel,
+    yawSwayY: Math.sin(time * 0.36) * 0.032,
+    wakeBoost: 1 + spd * 0.35 + calmSwell * 0.35,
   };
 }

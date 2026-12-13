@@ -462,12 +462,33 @@ export function populatePirateCrewAndCampfire(options: {
     detailGroup.add(cyl);
   };
 
-  // Shrouds on Mainmast (z=0), Foremast (z=-2.9), Mizzen (z=3.4)
+  // Shrouds + Horizontal Rope Ratlines on Mainmast (z=0), Foremast (z=-2.9), Mizzen (z=3.4)
   for (const side of [-1, 1]) {
-    addRopeSegment(new THREE.Vector3(0, 7.2, 0), new THREE.Vector3(side * 1.95, 1.8, 0.4));
-    addRopeSegment(new THREE.Vector3(0, 7.2, 0), new THREE.Vector3(side * 1.95, 1.8, -0.4));
-    addRopeSegment(new THREE.Vector3(0, 6.2, -2.9), new THREE.Vector3(side * 1.65, 1.85, -2.5));
-    addRopeSegment(new THREE.Vector3(0, 6.2, -2.9), new THREE.Vector3(side * 1.65, 1.85, -3.2));
+    const mainTop = new THREE.Vector3(0, 7.2, 0);
+    const mainF = new THREE.Vector3(side * 1.95, 1.8, -0.42);
+    const mainA = new THREE.Vector3(side * 1.95, 1.8, 0.42);
+    addRopeSegment(mainTop, mainF);
+    addRopeSegment(mainTop, mainA);
+    // Ratline rungs between mainmast shrouds
+    for (let rung = 1; rung <= 6; rung++) {
+      const f = rung / 7.5;
+      const pF = new THREE.Vector3().lerpVectors(mainF, mainTop, f);
+      const pA = new THREE.Vector3().lerpVectors(mainA, mainTop, f);
+      addRopeSegment(pF, pA, 0.013, ropeMat);
+    }
+
+    const foreTop = new THREE.Vector3(0, 6.2, -2.9);
+    const foreF = new THREE.Vector3(side * 1.65, 1.85, -3.22);
+    const foreA = new THREE.Vector3(side * 1.65, 1.85, -2.52);
+    addRopeSegment(foreTop, foreF);
+    addRopeSegment(foreTop, foreA);
+    for (let rung = 1; rung <= 5; rung++) {
+      const f = rung / 6.5;
+      const pF = new THREE.Vector3().lerpVectors(foreF, foreTop, f);
+      const pA = new THREE.Vector3().lerpVectors(foreA, foreTop, f);
+      addRopeSegment(pF, pA, 0.012, ropeMat);
+    }
+
     addRopeSegment(new THREE.Vector3(0, 6.8, 3.4), new THREE.Vector3(side * 1.65, 3.05, 3.6));
   }
   // Forestay from Foremast to Bowsprit tip + Topmast stays
@@ -549,6 +570,67 @@ export function populatePirateCrewAndCampfire(options: {
     wheelSpokesGroup.add(spoke);
   }
   detailGroup.add(wheelSpokesGroup);
+
+  // Brass Ship's Binnacle & Compass Hood right in front of the Ship's Wheel
+  const binnacle = new THREE.Group();
+  binnacle.position.set(0, 3.06, 2.18);
+  const binStand = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.11, 0.14, 0.62, 8)), darkWoodMat);
+  binStand.position.y = 0.31;
+  const binHood = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.14, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.6)), brassMat);
+  binHood.position.y = 0.64;
+  const binDial = new THREE.Mesh(
+    trackGeo(new THREE.CircleGeometry(0.09, 10)),
+    trackMat(new THREE.MeshBasicMaterial({ color: 0xfef08a }))
+  );
+  binDial.rotation.x = -Math.PI / 2.6;
+  binDial.position.set(0, 0.66, 0.06);
+  binnacle.add(binStand, binHood, binDial);
+  detailGroup.add(binnacle);
+
+  // Quarterdeck & Main Gunwale Turned Timber Railings (leaves center boarding stair open)
+  const addRailRun = (x1: number, z1: number, x2: number, z2: number, yBase: number, posts: number) => {
+    const p1 = new THREE.Vector3(x1, yBase + 0.36, z1);
+    const p2 = new THREE.Vector3(x2, yBase + 0.36, z2);
+    addRopeSegment(p1, p2, 0.032, warmTimberMat);
+    for (let i = 0; i <= posts; i++) {
+      const f = i / Math.max(1, posts);
+      const post = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.025, 0.03, 0.36, 6)), darkWoodMat);
+      post.position.set(x1 + (x2 - x1) * f, yBase + 0.18, z1 + (z2 - z1) * f);
+      detailGroup.add(post);
+    }
+  };
+  addRailRun(-1.62, 1.85, -0.45, 1.85, 3.06, 2);
+  addRailRun(0.45, 1.85, 1.62, 1.85, 3.06, 2);
+  addRailRun(-1.62, 1.85, -1.62, 4.95, 3.06, 4);
+  addRailRun(1.62, 1.85, 1.62, 4.95, 3.06, 4);
+  addRailRun(-1.62, 4.95, 1.62, 4.95, 3.06, 4);
+
+  // Coiled Deck Hawsers (Rope Coils) & Rum Barrel beside Capstan
+  const ropeCoilGeo = trackGeo(new THREE.TorusGeometry(0.18, 0.045, 6, 14));
+  for (const [rx, ry, rz] of [
+    [-0.58, 1.76, -1.2],
+    [-0.58, 1.82, -1.2],
+    [0.72, 3.1, 2.28],
+    [1.1, 1.76, -2.05],
+  ]) {
+    const coil = new THREE.Mesh(ropeCoilGeo, ropeMat);
+    coil.rotation.x = Math.PI / 2;
+    coil.position.set(rx, ry, rz);
+    detailGroup.add(coil);
+  }
+
+  // Lashed Ship's Jolly Boat / Spare Skiff on Fore-Port Deck Chocks
+  const deckSkiff = new THREE.Group();
+  deckSkiff.position.set(-0.98, 1.76, -2.25);
+  deckSkiff.rotation.y = 0.08;
+  const skiffHull = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.68, 0.24, 1.55)), warmTimberMat);
+  skiffHull.position.y = 0.12;
+  const skiffSeatA = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.64, 0.05, 0.16)), darkWoodMat);
+  skiffSeatA.position.set(0, 0.24, -0.25);
+  const skiffSeatB = skiffSeatA.clone();
+  skiffSeatB.position.z = 0.25;
+  deckSkiff.add(skiffHull, skiffSeatA, skiffSeatB);
+  detailGroup.add(deckSkiff);
 
   galleonRoot.add(detailGroup);
 
@@ -738,11 +820,11 @@ export function populatePirateCrewAndCampfire(options: {
   coveGroup.add(sideTable);
 
   // Wooden Pier Lantern Post near Dock Start
-  const postX = 4.25;
-  const postZ = 2.85;
-  const postY = sampleBeachLocalHeight(postX, postZ);
+  const postX = 7.65;
+  const postZ = 2.62;
+  const postY = 1.46;
   const pierPost = new THREE.Group();
-  pierPost.position.set(postX, postY - 0.08, postZ);
+  pierPost.position.set(postX, postY, postZ);
   const postPole = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.08, 0.1, 2.1, 8)), darkWoodMat);
   postPole.position.y = 1.05;
   const postArm = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.55, 0.08, 0.08)), darkWoodMat);
@@ -754,6 +836,65 @@ export function populatePirateCrewAndCampfire(options: {
   postLantern.position.set(0.46, 1.78, 0);
   pierPost.add(postPole, postArm, postLantern);
   coveGroup.add(pierPost);
+
+  // Shore Driftwood Log Bench & Rum Keg Stack beside the Campfire Circle
+  const benchX = 2.55;
+  const benchZ = 4.15;
+  const benchY = sampleBeachLocalHeight(benchX, benchZ);
+  const campBench = new THREE.Group();
+  campBench.position.set(benchX, benchY - 0.03, benchZ);
+  campBench.rotation.y = -0.65;
+  const logSeat = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.18, 0.2, 1.45, 9)), oakMat);
+  logSeat.rotation.z = Math.PI / 2;
+  logSeat.position.y = 0.24;
+  const logLegL = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.1, 0.12, 0.28, 7)), darkWoodMat);
+  logLegL.position.set(-0.48, 0.12, 0);
+  const logLegR = logLegL.clone();
+  logLegR.position.x = 0.48;
+  campBench.add(logSeat, logLegL, logLegR);
+  coveGroup.add(campBench);
+
+  const kegX = 0.55;
+  const kegZ = 4.25;
+  const kegY = sampleBeachLocalHeight(kegX, kegZ);
+  const rumKeg = new THREE.Group();
+  rumKeg.position.set(kegX, kegY - 0.03, kegZ);
+  const kegBody = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.26, 0.24, 0.54, 10)), oakMat);
+  kegBody.position.y = 0.27;
+  const kegBand = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.27, 0.27, 0.06, 10)), ironMat);
+  kegBand.position.y = 0.42;
+  const cupBrass = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.065, 0.05, 0.12, 8)), brassMat);
+  cupBrass.position.set(0.05, 0.6, -0.04);
+  rumKeg.add(kegBody, kegBand, cupBrass);
+  coveGroup.add(rumKeg);
+
+  // Mooring Bollards + Coiled Mooring Rope + Fishing Rod on the Outer Wooden Jetty
+  for (const bx of [8.25, 11.4]) {
+    const bollard = new THREE.Group();
+    bollard.position.set(bx, 1.47, 2.65);
+    const bPost = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.09, 0.11, 0.42, 8)), darkWoodMat);
+    bPost.position.y = 0.21;
+    const bRope = new THREE.Mesh(trackGeo(new THREE.TorusGeometry(0.14, 0.032, 6, 12)), ropeMat);
+    bRope.rotation.x = Math.PI / 2;
+    bRope.position.y = 0.06;
+    bollard.add(bPost, bRope);
+    coveGroup.add(bollard);
+  }
+  const fishRod = new THREE.Group();
+  fishRod.position.set(9.85, 1.54, 3.92);
+  const rodShaft = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.014, 0.028, 1.9, 6)), warmTimberMat);
+  rodShaft.rotation.x = Math.PI * 0.34;
+  rodShaft.rotation.z = -0.18;
+  rodShaft.position.set(0.15, 0.32, 0.68);
+  const fishLine = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.005, 0.005, 1.25, 4)), ropeMat);
+  fishLine.position.set(0.32, -0.02, 1.45);
+  const bobber = new THREE.Mesh(
+    trackGeo(new THREE.SphereGeometry(0.05, 7, 6)),
+    trackMat(new THREE.MeshBasicMaterial({ color: 0xef4444 }))
+  );
+  bobber.position.set(0.32, -0.62, 1.45);
+  fishRod.add(rodShaft, fishLine, bobber);
+  coveGroup.add(fishRod);
 
   // ------------------------------------------------------------------
   // 4. COMPOSITE ARTICULATED CAPTAIN + 9 CREW CHARACTERS (10 TOTAL)
@@ -1059,10 +1200,10 @@ export function populatePirateCrewAndCampfire(options: {
       id: 'crew_pier_relaxer',
       location: 'shore',
       activity: 'relaxing',
-      x: 7.15,
-      y: 1.3,
-      z: 3.92,
-      rotY: 0.08,
+      x: 9.35,
+      y: 1.47,
+      z: 3.95,
+      rotY: 0.1,
       phase: 2.1,
       shirtHex: 0xfef3c7,
       vestHex: 0x7c2d12,
