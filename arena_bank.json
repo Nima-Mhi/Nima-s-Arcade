@@ -1,0 +1,397 @@
+[
+  {
+    "id": "esl_1",
+    "domain": "ESL",
+    "type": "mc",
+    "category": "ESL \u00b7 Relative Clauses",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "Choose the sentence with the correct non-defining relative clause:",
+    "options": [
+      "My brother, who lives in Toronto, is a biotech researcher.",
+      "My brother that lives in Toronto, is a biotech researcher.",
+      "My brother, which lives in Toronto, is a biotech researcher.",
+      "My brother whom lives in Toronto is a biotech researcher."
+    ],
+    "answer": "My brother, who lives in Toronto, is a biotech researcher."
+  },
+  {
+    "id": "esl_2",
+    "domain": "ESL",
+    "type": "fill",
+    "category": "ESL \u00b7 Third Conditional",
+    "difficulty": "Hard",
+    "points": 25,
+    "timeLimit": 25,
+    "question": "Complete the third conditional sentence:\n\"If she had studied the vocabulary list, she _______ (pass) the proficiency exam.\"",
+    "answer": "would have passed"
+  },
+  {
+    "id": "esl_3",
+    "domain": "ESL",
+    "type": "scramble",
+    "category": "ESL \u00b7 Negative Inversion",
+    "difficulty": "Hard",
+    "points": 30,
+    "timeLimit": 30,
+    "question": "Reconstruct this formal inverted sentence in the exact order:",
+    "options": [
+      "Never",
+      "have",
+      "I",
+      "witnessed",
+      "such",
+      "a",
+      "breathtaking",
+      "performance."
+    ],
+    "answer": "Never have I witnessed such a breathtaking performance."
+  },
+  {
+    "id": "esl_4",
+    "domain": "ESL",
+    "type": "error",
+    "category": "ESL \u00b7 Tense Correction",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 25,
+    "question": "Type the corrected replacement for the capitalized flaw:\n\"By the time the train arrived, we HAVE BEEN waiting on the platform for two hours.\"",
+    "answer": "had been"
+  },
+  {
+    "id": "esl_5",
+    "domain": "ESL",
+    "type": "mc",
+    "category": "ESL \u00b7 Natural Idioms",
+    "difficulty": "Easy",
+    "points": 15,
+    "timeLimit": 15,
+    "question": "After procrastinating all week, Sarah finally had to _______ and finish her lab report overnight.",
+    "options": [
+      "bite the bullet",
+      "spill the beans",
+      "break a leg",
+      "jump the gun"
+    ],
+    "answer": "bite the bullet"
+  },
+  {
+    "id": "esl_6",
+    "domain": "ESL",
+    "type": "fill",
+    "category": "ESL \u00b7 Subjunctive Wishes",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "Fill in the blank with the formal past subjunctive verb:\n\"I really wish my older sister _______ (be) less bossy during our road trips.\"",
+    "answer": "were"
+  },
+  {
+    "id": "esl_7",
+    "domain": "ESL",
+    "type": "scramble",
+    "category": "ESL \u00b7 Conditional Inversion",
+    "difficulty": "Hard",
+    "points": 30,
+    "timeLimit": 30,
+    "question": "Put the tokens in order to form an inverted conditional clause:",
+    "options": [
+      "Were",
+      "it",
+      "not",
+      "for",
+      "your",
+      "timely",
+      "advice."
+    ],
+    "answer": "Were it not for your timely advice."
+  },
+  {
+    "id": "esl_8",
+    "domain": "ESL",
+    "type": "error",
+    "category": "ESL \u00b7 Subject-Verb Agreement",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "Identify and type the correct verb to fix the capitalized error:\n\"Neither the project manager nor the developers WAS aware of the server outage.\"",
+    "answer": "were"
+  },
+  {
+    "id": "esl_9",
+    "domain": "ESL",
+    "type": "mc",
+    "category": "ESL \u00b7 Natural Idioms",
+    "difficulty": "Easy",
+    "points": 15,
+    "timeLimit": 15,
+    "question": "When the 'brand-new' smartphone turned out to be refurbished, I knew immediately that _______.",
+    "options": [
+      "I'd been had",
+      "I was on cloud nine",
+      "it left me cold",
+      "I'm game"
+    ],
+    "answer": "I'd been had"
+  },
+  {
+    "id": "esl_10",
+    "domain": "ESL",
+    "type": "fill",
+    "category": "ESL \u00b7 Preposition + Gerund",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "Complete the sentence with the correct form of 'meet':\n\"We are really looking forward to _______ you at the international conference.\"",
+    "answer": "meeting"
+  },
+  {
+    "id": "esl_11",
+    "domain": "ESL",
+    "type": "error",
+    "category": "ESL \u00b7 Relative Pronouns",
+    "difficulty": "Medium",
+    "points": 25,
+    "timeLimit": 20,
+    "question": "Type the relative pronoun that fixes the capitalized error:\n\"The diligent student WHOSE I tutored last semester won first prize.\"",
+    "answer": "whom"
+  },
+  {
+    "id": "esl_12",
+    "domain": "ESL",
+    "type": "scramble",
+    "category": "ESL \u00b7 Past Modals",
+    "difficulty": "Medium",
+    "points": 25,
+    "timeLimit": 25,
+    "question": "Unscramble this past modal deduction:",
+    "options": [
+      "She",
+      "must",
+      "have",
+      "forgotten",
+      "her",
+      "umbrella",
+      "at",
+      "work."
+    ],
+    "answer": "She must have forgotten her umbrella at work."
+  },
+  {
+    "id": "esl_13",
+    "domain": "ESL",
+    "type": "mc",
+    "category": "ESL \u00b7 Mixed Conditionals",
+    "difficulty": "Hard",
+    "points": 30,
+    "timeLimit": 25,
+    "question": "If he hadn't squandered his savings last year, he _______ struggling to pay rent right now.",
+    "options": [
+      "wouldn't be",
+      "wouldn't have been",
+      "won't be",
+      "hadn't been"
+    ],
+    "answer": "wouldn't be"
+  },
+  {
+    "id": "esl_14",
+    "domain": "ESL",
+    "type": "fill",
+    "category": "ESL \u00b7 Causative Verbs",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "Complete the causative structure:\n\"I had the mechanic _______ (check) the brakes before our mountain trip.\"",
+    "answer": "check"
+  },
+  {
+    "id": "esl_15",
+    "domain": "ESL",
+    "type": "mc",
+    "category": "ESL \u00b7 Cleft Sentences",
+    "difficulty": "Hard",
+    "points": 25,
+    "timeLimit": 20,
+    "question": "Which cleft sentence correctly emphasizes the subject?",
+    "options": [
+      "It was Nima who debugged the entire classroom script.",
+      "What Nima did was he debugged the entire classroom script.",
+      "It were Nima that debugged the entire classroom script.",
+      "Who debugged the script was being Nima."
+    ],
+    "answer": "It was Nima who debugged the entire classroom script."
+  },
+  {
+    "id": "py_1",
+    "domain": "PYTHON",
+    "type": "fill",
+    "category": "Python \u00b7 Modulo & Precedence",
+    "difficulty": "Easy",
+    "points": 15,
+    "timeLimit": 20,
+    "question": "What is the exact output of this Python expression?\nprint(17 % 5 + 2 ** 3)",
+    "answer": "10"
+  },
+  {
+    "id": "py_2",
+    "domain": "PYTHON",
+    "type": "mc",
+    "category": "Python \u00b7 String Slicing",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "What does the following slice output?\ntext = \"Biotechnology\"\nprint(text[0:3] + text[-2:])",
+    "options": [
+      "Biogy",
+      "Bioch",
+      "Biolgy",
+      "Bitgy"
+    ],
+    "answer": "Biogy"
+  },
+  {
+    "id": "py_3",
+    "domain": "PYTHON",
+    "type": "fill",
+    "category": "Python \u00b7 Variable Scope",
+    "difficulty": "Medium",
+    "points": 25,
+    "timeLimit": 25,
+    "question": "What number is printed to the console?\nx = 10\ndef mutate():\n    x = 99\nmutate()\nprint(x)",
+    "answer": "10"
+  },
+  {
+    "id": "py_4",
+    "domain": "PYTHON",
+    "type": "mc",
+    "category": "Python \u00b7 List Mutation",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "What is printed after these list operations?\nitems = [\"a\", \"b\", \"a\", \"c\"]\nitems.remove(\"a\")\nprint(items)",
+    "options": [
+      "['b', 'a', 'c']",
+      "['b', 'c']",
+      "['a', 'b', 'c']",
+      "Error"
+    ],
+    "answer": "['b', 'a', 'c']"
+  },
+  {
+    "id": "py_5",
+    "domain": "PYTHON",
+    "type": "scramble",
+    "category": "Python \u00b7 For Loops",
+    "difficulty": "Easy",
+    "points": 20,
+    "timeLimit": 25,
+    "question": "Arrange the tokens to form a valid Python loop header:",
+    "options": [
+      "for",
+      "index",
+      "in",
+      "range(5):"
+    ],
+    "answer": "for index in range(5):"
+  },
+  {
+    "id": "py_6",
+    "domain": "PYTHON",
+    "type": "error",
+    "category": "Python \u00b7 Tuple Immutability",
+    "difficulty": "Medium",
+    "points": 25,
+    "timeLimit": 25,
+    "question": "Which built-in Python exception type is raised by line 2?\ncoords = (10, 20, 30)\ncoords[0] = 99",
+    "answer": "TypeError"
+  },
+  {
+    "id": "py_7",
+    "domain": "PYTHON",
+    "type": "fill",
+    "category": "Python \u00b7 While Loop & Break",
+    "difficulty": "Medium",
+    "points": 25,
+    "timeLimit": 25,
+    "question": "What is the final value printed?\nn = 1\nwhile n < 10:\n    if n % 4 == 0:\n        break\n    n += 1\nprint(n)",
+    "answer": "4"
+  },
+  {
+    "id": "py_8",
+    "domain": "PYTHON",
+    "type": "mc",
+    "category": "Python \u00b7 Set Deduplication",
+    "difficulty": "Easy",
+    "points": 15,
+    "timeLimit": 15,
+    "question": "What does this snippet output?\ndata = {10, 20, 20, 30, 10}\nprint(len(data))",
+    "options": [
+      "3",
+      "5",
+      "2",
+      "Error"
+    ],
+    "answer": "3"
+  },
+  {
+    "id": "py_9",
+    "domain": "PYTHON",
+    "type": "fill",
+    "category": "Python \u00b7 Dictionary .get()",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "What is printed by this dictionary lookup?\nplayer = {\"hp\": 100, \"mp\": 50}\nprint(player.get(\"stamina\", 25))",
+    "answer": "25"
+  },
+  {
+    "id": "py_10",
+    "domain": "PYTHON",
+    "type": "scramble",
+    "category": "Python \u00b7 Lambda Functions",
+    "difficulty": "Hard",
+    "points": 30,
+    "timeLimit": 25,
+    "question": "Reconstruct this Python lambda assignment in order:",
+    "options": [
+      "triple",
+      "=",
+      "lambda",
+      "x:",
+      "x",
+      "*",
+      "3"
+    ],
+    "answer": "triple = lambda x: x * 3"
+  },
+  {
+    "id": "py_11",
+    "domain": "PYTHON",
+    "type": "error",
+    "category": "Python \u00b7 Equality vs Assignment",
+    "difficulty": "Easy",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "Type the corrected comparison operator needed inside this if-statement:\nif score = 100:\n    print(\"Perfect!\")",
+    "answer": "=="
+  },
+  {
+    "id": "py_12",
+    "domain": "PYTHON",
+    "type": "mc",
+    "category": "Python \u00b7 Range Step Logic",
+    "difficulty": "Medium",
+    "points": 20,
+    "timeLimit": 20,
+    "question": "What list is produced by this expression?\nprint(list(range(2, 9, 3)))",
+    "options": [
+      "[2, 5, 8]",
+      "[2, 5, 8, 11]",
+      "[2, 3, 9]",
+      "[3, 6, 9]"
+    ],
+    "answer": "[2, 5, 8]"
+  }
+]

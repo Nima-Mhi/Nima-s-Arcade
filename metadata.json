@@ -1,0 +1,8 @@
+{
+  "name": "Remix Arcade8",
+  "description": "A fully customizable arcade platform featuring student tracking, game management, and configurable performance settings for teachers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

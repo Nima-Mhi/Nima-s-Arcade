@@ -1,0 +1,60 @@
+[
+  {
+    "type": "python_bug",
+    "title": "Syntax Glitch in Core Reactor",
+    "code": "for i in range(5)\n    print('Reactor online:', i)",
+    "question": "Which character is missing at the end of line 1?",
+    "options": [
+      ": (colon)",
+      "; (semicolon)",
+      ", (comma)",
+      "{ (brace)"
+    ],
+    "correct": 0,
+    "expl": "In Python, for-loop headers must terminate with a colon (:)."
+  },
+  {
+    "type": "anagram",
+    "title": "Encrypted Vault Password Cipher",
+    "cipher": "E S P M T E T",
+    "hint": "Meaning: A violent tropical storm with gale-force winds.",
+    "answer": "TEMPEST",
+    "expl": "Scrambled anagram for TEMPEST."
+  },
+  {
+    "type": "syntax",
+    "title": "Database Firewall Breach Protocol",
+    "code": "data = {'user': 'admin', 'status': 'locked'}\nif data._________('role', 'guest') == 'admin':\n    grant_access()",
+    "question": "Which dictionary method safely retrieves keys with a fallback?",
+    "options": [
+      "get",
+      "pop",
+      "find",
+      "fetch"
+    ],
+    "correct": 0,
+    "expl": "dict.get(key, default) avoids KeyError when keys are absent."
+  },
+  {
+    "type": "python_bug",
+    "title": "Index Pointer Exception in Security Grid",
+    "code": "nodes = ['A1', 'B2', 'C3']\nprint(nodes[3])",
+    "question": "What runtime error will line 2 trigger?",
+    "options": [
+      "IndexError",
+      "KeyError",
+      "ValueError",
+      "TypeError"
+    ],
+    "correct": 0,
+    "expl": "nodes has 3 items (indices 0, 1, 2). Accessing index 3 raises IndexError."
+  },
+  {
+    "type": "anagram",
+    "title": "Mainframe Encryption Cipher Key",
+    "cipher": "P S O R O S P U E",
+    "hint": "Meaning: Flourishing, successful and wealthy (C1).",
+    "answer": "PROSPEROUS",
+    "expl": "Scrambled anagram for PROSPEROUS."
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "rootFolder": "bgm",
+  "acceptedExtensions": [
+    ".flac",
+    ".mp3"
+  ],
+  "subfolders": {
+    "calm": [
+      {
+        "id": "calm_cosmic_stargazer_pad_flac",
+        "title": "Cosmic Stargazer Pad",
+        "filename": "Cosmic_Stargazer_Pad.flac",
+        "subfolder": "calm",
+        "subfolderLabel": "1. calm",
+        "ext": ".flac",
+        "format": "FLAC",
+        "url": "/bgm/calm/Cosmic_Stargazer_Pad.flac",
+        "duration": 16,
+        "sizeBytes": 521815
+      },
+      {
+        "id": "calm_nebula_dreamscape_chords_flac",
+        "title": "Nebula Dreamscape Chords",
+        "filename": "Nebula_Dreamscape_Chords.flac",
+        "subfolder": "calm",
+        "subfolderLabel": "1. calm",
+        "ext": ".flac",
+        "format": "FLAC",
+        "url": "/bgm/calm/Nebula_Dreamscape_Chords.flac",
+        "duration": 16,
+        "sizeBytes": 532158
+      },
+      {
+        "id": "calm_deep_focus_warm_rhodes_mp3",
+        "title": "Deep Focus Warm Rhodes",
+        "filename": "Deep_Focus_Warm_Rhodes.mp3",
+        "subfolder": "calm",
+        "subfolderLabel": "1. calm",
+        "ext": ".mp3",
+        "format": "MP3",
+        "url": "/bgm/calm/Deep_Focus_Warm_Rhodes.mp3",
+        "duration": 16,
+        "sizeBytes": 257088
+      },
+      {
+        "id": "calm_quiet_reading_sanctuary_mp3",
+        "title": "Quiet Reading Sanctuary",
+        "filename": "Quiet_Reading_Sanctuary.mp3",
+        "subfolder": "calm",
+        "subfolderLabel": "1. calm",
+        "ext": ".mp3",
+        "format": "MP3",
+        "url": "/bgm/calm/Quiet_Reading_Sanctuary.mp3",
+        "duration": 16,
+        "sizeBytes": 257088
+      }
+    ],
+    "upbeat": [
+      {
+        "id": "upbeat_neon_arcade_blitz_flac",
+        "title": "Neon Arcade Blitz",
+        "filename": "Neon_Arcade_Blitz.flac",
+        "subfolder": "upbeat",
+        "subfolderLabel": "2. upbeat",
+        "ext": ".flac",
+        "format": "FLAC",
+        "url": "/bgm/upbeat/Neon_Arcade_Blitz.flac",
+        "duration": 16,
+        "sizeBytes": 535519
+      },
+      {
+        "id": "upbeat_starlight_sprint_drive_flac",
+        "title": "Starlight Sprint Drive",
+        "filename": "Starlight_Sprint_Drive.flac",
+        "subfolder": "upbeat",
+        "subfolderLabel": "2. upbeat",
+        "ext": ".flac",
+        "format": "FLAC",
+        "url": "/bgm/upbeat/Starlight_Sprint_Drive.flac",
+        "duration": 16,
+        "sizeBytes": 552976
+      },
+      {
+        "id": "upbeat_cyber_turf_showdown_mp3",
+        "title": "Cyber Turf Showdown",
+        "filename": "Cyber_Turf_Showdown.mp3",
+        "subfolder": "upbeat",
+        "subfolderLabel": "2. upbeat",
+        "ext": ".mp3",
+        "format": "MP3",
+        "url": "/bgm/upbeat/Cyber_Turf_Showdown.mp3",
+        "duration": 16,
+        "sizeBytes": 257088
+      },
+      {
+        "id": "upbeat_victory_rush_chiptune_mp3",
+        "title": "Victory Rush Chiptune",
+        "filename": "Victory_Rush_Chiptune.mp3",
+        "subfolder": "upbeat",
+        "subfolderLabel": "2. upbeat",
+        "ext": ".mp3",
+        "format": "MP3",
+        "url": "/bgm/upbeat/Victory_Rush_Chiptune.mp3",
+        "duration": 16,
+        "sizeBytes": 257088
+      }
+    ],
+    "instrumental": [
+      {
+        "id": "instrumental_classical_harpsichord_etude_flac",
+        "title": "Classical Harpsichord Etude",
+        "filename": "Classical_Harpsichord_Etude.flac",
+        "subfolder": "instrumental",
+        "subfolderLabel": "3. instrumental",
+        "ext": ".flac",
+        "format": "FLAC",
+        "url": "/bgm/instrumental/Classical_Harpsichord_Etude.flac",
+        "duration": 16,
+        "sizeBytes": 509894
+      },
+      {
+        "id": "instrumental_velvet_jazz_lounge_trio_flac",
+        "title": "Velvet Jazz Lounge Trio",
+        "filename": "Velvet_Jazz_Lounge_Trio.flac",
+        "subfolder": "instrumental",
+        "subfolderLabel": "3. instrumental",
+        "ext": ".flac",
+        "format": "FLAC",
+        "url": "/bgm/instrumental/Velvet_Jazz_Lounge_Trio.flac",
+        "duration": 16,
+        "sizeBytes": 520556
+      },
+      {
+        "id": "instrumental_win98_utopia_fm_suite_mp3",
+        "title": "Win98 Utopia FM Suite",
+        "filename": "Win98_Utopia_FM_Suite.mp3",
+        "subfolder": "instrumental",
+        "subfolderLabel": "3. instrumental",
+        "ext": ".mp3",
+        "format": "MP3",
+        "url": "/bgm/instrumental/Win98_Utopia_FM_Suite.mp3",
+        "duration": 16,
+        "sizeBytes": 257088
+      },
+      {
+        "id": "instrumental_acoustic_horizon_guitar_mp3",
+        "title": "Acoustic Horizon Guitar",
+        "filename": "Acoustic_Horizon_Guitar.mp3",
+        "subfolder": "instrumental",
+        "subfolderLabel": "3. instrumental",
+        "ext": ".mp3",
+        "format": "MP3",
+        "url": "/bgm/instrumental/Acoustic_Horizon_Guitar.mp3",
+        "duration": 16,
+        "sizeBytes": 257088
+      }
+    ]
+  }
+}

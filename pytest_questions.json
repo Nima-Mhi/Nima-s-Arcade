@@ -1,0 +1,721 @@
+[
+  {
+    "type": "fill",
+    "concept": "Math Ops",
+    "code": "print(5 + 2 * 3)",
+    "q": "What does this output?",
+    "correctAnswers": [
+      "11"
+    ],
+    "expl": "Multiplication happens first! 2*3=6, plus 5 is 11."
+  },
+  {
+    "type": "fill",
+    "concept": "Exponents",
+    "code": "print(2 ** 4)",
+    "q": "What does this output?",
+    "correctAnswers": [
+      "16"
+    ],
+    "expl": "2 to the power of 4 (2 * 2 * 2 * 2) equals 16."
+  },
+  {
+    "type": "fill",
+    "concept": "Floor Division",
+    "code": "print(15 // 4)",
+    "q": "What does this output?",
+    "correctAnswers": [
+      "3"
+    ],
+    "expl": "Floor division (//) chops off the decimal, leaving just 3."
+  },
+  {
+    "type": "fill",
+    "concept": "Modulo",
+    "code": "print(10 % 3)",
+    "q": "What does this output?",
+    "correctAnswers": [
+      "1"
+    ],
+    "expl": "Modulo (%) gives the remainder. 10 divided by 3 leaves a remainder of 1."
+  },
+  {
+    "type": "mc",
+    "concept": "Variables",
+    "code": "1_name = \"Player\"",
+    "q": "What happens when you run this?",
+    "opts": [
+      "Error",
+      "Works perfectly",
+      "Outputs \"Player\"",
+      "Nothing"
+    ],
+    "correct": 0,
+    "expl": "Variable names cannot start with a number in Python!"
+  },
+  {
+    "type": "mc",
+    "concept": "Data Types",
+    "code": "print(type(10))",
+    "q": "What is the output?",
+    "opts": [
+      "<class 'int'>",
+      "<class 'float'>",
+      "<class 'str'>",
+      "<class 'bool'>"
+    ],
+    "correct": 0,
+    "expl": "10 is a whole number, which is an integer (int)."
+  },
+  {
+    "type": "fill",
+    "concept": "Casting to Int",
+    "code": "print(int(3.99))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "3"
+    ],
+    "expl": "int() simply truncates (cuts off) the decimal. It does NOT round up."
+  },
+  {
+    "type": "fill",
+    "concept": "Float Casting",
+    "code": "print(float(\"2.5\") + 1.5)",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "4.0",
+      "4"
+    ],
+    "expl": "The string \"2.5\" becomes the number 2.5, plus 1.5 = 4.0."
+  },
+  {
+    "type": "fill",
+    "concept": "String Casting",
+    "code": "print(str(100) + \"!\")",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "100!"
+    ],
+    "expl": "100 becomes a string \"100\", and the plus sign glues them together."
+  },
+  {
+    "type": "mc",
+    "concept": "Boolean Logic",
+    "code": "print(bool(0))",
+    "q": "What is the output?",
+    "opts": [
+      "False",
+      "True",
+      "Error",
+      "0"
+    ],
+    "correct": 0,
+    "expl": "The number 0 is always evaluated as False."
+  },
+  {
+    "type": "fill",
+    "concept": "String Indexing",
+    "code": "text = \"Gamer\"\nprint(text[0])",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "G",
+      "g"
+    ],
+    "expl": "Strings are 0-indexed, meaning the first letter is at position 0."
+  },
+  {
+    "type": "fill",
+    "concept": "Negative Index",
+    "code": "text = \"Gamer\"\nprint(text[-1])",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "r",
+      "R"
+    ],
+    "expl": "Negative index -1 grabs the very last character of the string."
+  },
+  {
+    "type": "fill",
+    "concept": "String Length",
+    "code": "print(len(\"Python\"))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "6"
+    ],
+    "expl": "There are 6 characters in the word \"Python\"."
+  },
+  {
+    "type": "mc",
+    "concept": "Strip Method",
+    "code": "text = \"  code  \"\nprint(text.strip())",
+    "q": "What is the output?",
+    "opts": [
+      "\"code\"",
+      "\"  code\"",
+      "\"code  \"",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "strip() removes spaces from both the beginning and the end."
+  },
+  {
+    "type": "mc",
+    "concept": "Upper Method",
+    "code": "text = \"apple\"\nprint(text.upper())",
+    "q": "What is the output?",
+    "opts": [
+      "APPLE",
+      "Apple",
+      "apple",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "upper() capitalizes every letter in the string."
+  },
+  {
+    "type": "fill",
+    "concept": "Replace Method",
+    "code": "text = \"dog\"\nprint(text.replace(\"d\", \"l\"))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "log"
+    ],
+    "expl": "It finds \"d\" and replaces it with \"l\", turning dog into log!"
+  },
+  {
+    "type": "mc",
+    "concept": "String In",
+    "code": "print(\"z\" in \"pizza\")",
+    "q": "What is the output?",
+    "opts": [
+      "True",
+      "False",
+      "Error",
+      "1"
+    ],
+    "correct": 0,
+    "expl": "The letter \"z\" definitely exists inside the word \"pizza\", so it is True."
+  },
+  {
+    "type": "mc",
+    "concept": "Comparison",
+    "code": "print(5 > 5)",
+    "q": "What is the output?",
+    "opts": [
+      "False",
+      "True",
+      "Error",
+      "None"
+    ],
+    "correct": 0,
+    "expl": "5 is NOT greater than 5. They are equal!"
+  },
+  {
+    "type": "mc",
+    "concept": "Equality",
+    "code": "print(5 == 5.0)",
+    "q": "What is the output?",
+    "opts": [
+      "True",
+      "False",
+      "Error",
+      "None"
+    ],
+    "correct": 0,
+    "expl": "Python considers the integer 5 equal to the float 5.0."
+  },
+  {
+    "type": "mc",
+    "concept": "Logical AND",
+    "code": "print(True and False)",
+    "q": "What is the output?",
+    "opts": [
+      "False",
+      "True",
+      "Error",
+      "None"
+    ],
+    "correct": 0,
+    "expl": "For \"and\" to be True, BOTH sides must be True. One False ruins it."
+  },
+  {
+    "type": "fill",
+    "concept": "List Index",
+    "code": "lst = [10, 20, 30]\nprint(lst[1])",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "20"
+    ],
+    "expl": "Index 1 is the second item in the list."
+  },
+  {
+    "type": "fill",
+    "concept": "List Append",
+    "code": "lst = [1]\nlst.append(2)\nprint(len(lst))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "2"
+    ],
+    "expl": "append() adds an item to the end, making the total length 2."
+  },
+  {
+    "type": "mc",
+    "concept": "List Insert",
+    "code": "lst = [1, 3]\nlst.insert(1, 2)\nprint(lst)",
+    "q": "What is the output?",
+    "opts": [
+      "[1, 2, 3]",
+      "[2, 1, 3]",
+      "[1, 3, 2]",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "insert(1, 2) places the number 2 exactly at index 1, shifting the 3 over."
+  },
+  {
+    "type": "mc",
+    "concept": "List Remove",
+    "code": "lst = [\"a\", \"b\", \"a\"]\nlst.remove(\"a\")\nprint(lst)",
+    "q": "What is the output?",
+    "opts": [
+      "['b', 'a']",
+      "['b']",
+      "['a', 'b']",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "remove() only deletes the FIRST occurrence it finds."
+  },
+  {
+    "type": "mc",
+    "concept": "List Pop",
+    "code": "lst = [1, 2]\nlst.pop()\nprint(lst)",
+    "q": "What is the output?",
+    "opts": [
+      "[1]",
+      "[2]",
+      "[]",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "pop() with no index removes the very last item in the list."
+  },
+  {
+    "type": "fill",
+    "concept": "List Modify",
+    "code": "lst = [9, 8, 7]\nlst[0] = 5\nprint(lst[0])",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "5"
+    ],
+    "expl": "You overwrite index 0 (which was 9) with the number 5."
+  },
+  {
+    "type": "mc",
+    "concept": "List Sort",
+    "code": "lst = [3, 1, 2]\nlst.sort()\nprint(lst[0])",
+    "q": "What is the output?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "sort() organizes them lowest to highest. 1 becomes the new index 0."
+  },
+  {
+    "type": "mc",
+    "concept": "Tuples Immutable",
+    "code": "t = (1, 2, 3)\nt[0] = 5",
+    "q": "What happens?",
+    "opts": [
+      "Error",
+      "t becomes (5,2,3)",
+      "t becomes [5,2,3]",
+      "Nothing"
+    ],
+    "correct": 0,
+    "expl": "Tuples are completely locked (immutable). You cannot change them after creation!"
+  },
+  {
+    "type": "mc",
+    "concept": "Tuple Type",
+    "code": "t = (5,)\nprint(type(t))",
+    "q": "What is the output?",
+    "opts": [
+      "<class 'tuple'>",
+      "<class 'int'>",
+      "<class 'list'>",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "That sneaky comma after the 5 tells Python it is a Tuple, not just math parentheses."
+  },
+  {
+    "type": "fill",
+    "concept": "Tuple Len",
+    "code": "t = (\"a\", \"b\", \"c\")\nprint(len(t))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "3"
+    ],
+    "expl": "There are exactly 3 items inside this tuple."
+  },
+  {
+    "type": "fill",
+    "concept": "Set Duplicates",
+    "code": "s = {1, 2, 2, 3}\nprint(len(s))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "3"
+    ],
+    "expl": "Sets HATE duplicates. It automatically destroys the extra 2."
+  },
+  {
+    "type": "fill",
+    "concept": "Set Add",
+    "code": "s = {1, 2}\ns.add(2)\nprint(len(s))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "2"
+    ],
+    "expl": "Because 2 is already in the set, adding it again does absolutely nothing."
+  },
+  {
+    "type": "mc",
+    "concept": "Empty Set",
+    "code": "Which creates an empty set?",
+    "q": "Choose the correct code:",
+    "opts": [
+      "set()",
+      "{}",
+      "[]",
+      "()"
+    ],
+    "correct": 0,
+    "expl": "{} actually makes an empty Dictionary! You must use set() for an empty Set."
+  },
+  {
+    "type": "fill",
+    "concept": "Dict Access",
+    "code": "d = {\"hp\": 100}\nprint(d[\"hp\"])",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "100"
+    ],
+    "expl": "You access dictionary values by giving it the Key."
+  },
+  {
+    "type": "fill",
+    "concept": "Dict Get",
+    "code": "d = {\"x\": 1}\nprint(d.get(\"y\", 0))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "0"
+    ],
+    "expl": "get() looks for \"y\". Since \"y\" doesn't exist, it safely returns the fallback value: 0."
+  },
+  {
+    "type": "fill",
+    "concept": "Dict Add",
+    "code": "d = {\"x\": 1}\nd[\"y\"] = 2\nprint(len(d))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "2"
+    ],
+    "expl": "Adding a brand new key \"y\" expands the dictionary size to 2."
+  },
+  {
+    "type": "fill",
+    "concept": "Dict Modify",
+    "code": "d = {\"x\": 10}\nd[\"x\"] = 20\nprint(d[\"x\"])",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "20"
+    ],
+    "expl": "Assigning a new value to an existing key simply overwrites it."
+  },
+  {
+    "type": "fill",
+    "concept": "Dict Pop",
+    "code": "d = {\"a\": 1, \"b\": 2}\nd.pop(\"a\")\nprint(len(d))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "1"
+    ],
+    "expl": "pop(\"a\") deletes that key-value pair, leaving only 1 item left."
+  },
+  {
+    "type": "mc",
+    "concept": "If Statement",
+    "code": "if 5 > 2:\n    print(\"Yes\")",
+    "q": "What is the output?",
+    "opts": [
+      "Yes",
+      "No",
+      "Error",
+      "Nothing"
+    ],
+    "correct": 0,
+    "expl": "5 is bigger than 2, so the block executes."
+  },
+  {
+    "type": "mc",
+    "concept": "Elif Logic",
+    "code": "if 3 > 5:\n    print(\"A\")\nelif 4 > 2:\n    print(\"B\")",
+    "q": "What is the output?",
+    "opts": [
+      "B",
+      "A",
+      "Error",
+      "Nothing"
+    ],
+    "correct": 0,
+    "expl": "The first check is False, but 4 > 2 is True, so B prints."
+  },
+  {
+    "type": "mc",
+    "concept": "Even Check",
+    "code": "x = 10\nif x % 2 == 0:\n    print(\"Even\")",
+    "q": "What is the output?",
+    "opts": [
+      "Even",
+      "Odd",
+      "Error",
+      "Nothing"
+    ],
+    "correct": 0,
+    "expl": "Modulo 2 returning 0 means a number divides perfectly by 2 (it is Even)."
+  },
+  {
+    "type": "mc",
+    "concept": "If In List",
+    "code": "x = 5\nif x in [1, 2]:\n    print(\"A\")\nelse:\n    print(\"B\")",
+    "q": "What is the output?",
+    "opts": [
+      "B",
+      "A",
+      "Error",
+      "Nothing"
+    ],
+    "correct": 0,
+    "expl": "5 is NOT inside the list [1, 2], so it jumps to the else block."
+  },
+  {
+    "type": "fill",
+    "concept": "While Loop",
+    "code": "i = 1\nwhile i < 3:\n    i += 1\nprint(i)",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "3"
+    ],
+    "expl": "Loop runs when i=1 (becomes 2), and i=2 (becomes 3). Then 3 < 3 is False, so it stops and prints 3."
+  },
+  {
+    "type": "fill",
+    "concept": "While Break",
+    "code": "i = 0\nwhile True:\n    if i == 2:\n        break\n    i += 1\nprint(i)",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "2"
+    ],
+    "expl": "The instant i hits 2, \"break\" destroys the loop entirely."
+  },
+  {
+    "type": "fill",
+    "concept": "For Range",
+    "code": "total = 0\nfor x in range(3):\n    total += x\nprint(total)",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "3"
+    ],
+    "expl": "range(3) generates 0, 1, 2. The sum of 0+1+2 is 3."
+  },
+  {
+    "type": "mc",
+    "concept": "For Step",
+    "code": "for i in range(1, 5, 2):\n    print(i)",
+    "q": "What is the output?",
+    "opts": [
+      "1 3",
+      "1 2 3 4",
+      "2 4",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "Start at 1, stop before 5, jump by 2. It prints 1, then 3."
+  },
+  {
+    "type": "mc",
+    "concept": "Looping Strings",
+    "code": "for c in \"AB\":\n    print(c)",
+    "q": "What is the output?",
+    "opts": [
+      "AB",
+      "A B",
+      "Error",
+      "Nothing"
+    ],
+    "correct": 1,
+    "expl": "A for loop iterates over a string one single character at a time."
+  },
+  {
+    "type": "mc",
+    "concept": "Range List",
+    "code": "print(list(range(3)))",
+    "q": "What is the output?",
+    "opts": [
+      "[0, 1, 2]",
+      "[1, 2, 3]",
+      "[3]",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "range(3) starts at 0 and creates exactly 3 numbers: 0, 1, 2."
+  },
+  {
+    "type": "fill",
+    "concept": "Return",
+    "code": "def test():\n    return 5\nprint(test() * 2)",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "10"
+    ],
+    "expl": "test() hands you back a 5. Then 5 * 2 = 10."
+  },
+  {
+    "type": "fill",
+    "concept": "Default Args",
+    "code": "def add(a, b=2):\n    return a + b\nprint(add(3))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "5"
+    ],
+    "expl": "Since we forgot to pass a second number, b uses its default value of 2."
+  },
+  {
+    "type": "fill",
+    "concept": "Local Scope",
+    "code": "x = 5\ndef f():\n    x = 10\nf()\nprint(x)",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "5"
+    ],
+    "expl": "The x inside f() is trapped in local scope. The global x on the outside stays 5."
+  },
+  {
+    "type": "mc",
+    "concept": "Basic Def",
+    "code": "def ping():\n    return \"Pong\"",
+    "q": "What happens when you run this alone?",
+    "opts": [
+      "Nothing",
+      "Outputs \"Pong\"",
+      "Error",
+      "Loops"
+    ],
+    "correct": 0,
+    "expl": "Defining a function does nothing until you actually call it with ping()!"
+  },
+  {
+    "type": "fill",
+    "concept": "Multi-params",
+    "code": "def mult(a, b):\n    return a * b\nprint(mult(2, 4))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "8"
+    ],
+    "expl": "a=2, b=4. 2 * 4 = 8."
+  },
+  {
+    "type": "fill",
+    "concept": "Lambda",
+    "code": "f = lambda x: x * 3\nprint(f(2))",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "6"
+    ],
+    "expl": "Lambda is a mini-function. It takes 2 and multiplies it by 3."
+  },
+  {
+    "type": "mc",
+    "concept": "Map",
+    "code": "res = list(map(lambda x: x+1, [1, 2]))\nprint(res)",
+    "q": "What is the output?",
+    "opts": [
+      "[2, 3]",
+      "[1, 2]",
+      "[1, 1]",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "map() applies the +1 logic to every single item in the list."
+  },
+  {
+    "type": "fill",
+    "concept": "Class Property",
+    "code": "class Car:\n    x = 5\nmy_car = Car()\nprint(my_car.x)",
+    "q": "What is printed?",
+    "correctAnswers": [
+      "5"
+    ],
+    "expl": "We create a Car object saved to my_car, and then print its x property."
+  },
+  {
+    "type": "mc",
+    "concept": "__init__",
+    "code": "class Player:\n    def __init__(self, name):\n        self.n = name\np = Player(\"Ali\")\nprint(p.n)",
+    "q": "What is the output?",
+    "opts": [
+      "Ali",
+      "Player",
+      "Error",
+      "n"
+    ],
+    "correct": 0,
+    "expl": "__init__ is called when you create the object, assigning \"Ali\" to the property \"n\"."
+  },
+  {
+    "type": "mc",
+    "concept": "Inheritance",
+    "code": "class A:\n    x = 1\nclass B(A):\n    pass\nmy_obj = B()\nprint(my_obj.x)",
+    "q": "What is the output?",
+    "opts": [
+      "1",
+      "Error",
+      "None",
+      "0"
+    ],
+    "correct": 0,
+    "expl": "Class B inherits everything from Class A, so my_obj perfectly copies property x."
+  },
+  {
+    "type": "mc",
+    "concept": "Math Module",
+    "code": "import math\nprint(math.floor(4.9))",
+    "q": "What is the output?",
+    "opts": [
+      "4",
+      "5",
+      "4.9",
+      "Error"
+    ],
+    "correct": 0,
+    "expl": "math.floor() aggressively forces numbers down to the lowest integer."
+  },
+  {
+    "type": "mc",
+    "concept": "Try Except",
+    "code": "try:\n    print(1 / 0)\nexcept:\n    print(\"Error\")",
+    "q": "What is the output?",
+    "opts": [
+      "Error",
+      "0",
+      "1",
+      "Crash"
+    ],
+    "correct": 0,
+    "expl": "Dividing by zero causes an exception, which the \"except\" block catches to prevent a crash."
+  }
+]

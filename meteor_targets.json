@@ -1,0 +1,206 @@
+{
+  "c1_vocab": [
+    {
+      "target": "RESILIENT",
+      "prompt": "Which word means: Able to recover quickly from difficult conditions?",
+      "options": [
+        "Resilient",
+        "Fragile",
+        "Obsolete",
+        "Sedentary"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "UNPRECEDENTED",
+      "prompt": "Which word means: Never done or known before?",
+      "options": [
+        "Unprecedented",
+        "Predictable",
+        "Routine",
+        "Ancient"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "UBIQUITOUS",
+      "prompt": "Which word means: Present, appearing, or found everywhere?",
+      "options": [
+        "Ubiquitous",
+        "Scarce",
+        "Fleeting",
+        "Obscure"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "EPHEMERAL",
+      "prompt": "Which word means: Lasting for a very short time?",
+      "options": [
+        "Ephemeral",
+        "Eternal",
+        "Perpetual",
+        "Enduring"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "PERNICIOUS",
+      "prompt": "Which word means: Having a harmful effect, especially in a gradual way?",
+      "options": [
+        "Pernicious",
+        "Beneficial",
+        "Innocuous",
+        "Salubrious"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "EQUANIMITY",
+      "prompt": "Which word means: Mental calmness and composure in a difficult situation?",
+      "options": [
+        "Equanimity",
+        "Hysteria",
+        "Agitation",
+        "Trepidation"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "METICULOUS",
+      "prompt": "Which word means: Showing great attention to detail; very careful?",
+      "options": [
+        "Meticulous",
+        "Sloppy",
+        "Cursory",
+        "Negligent"
+      ],
+      "correct": 0
+    }
+  ],
+  "python": [
+    {
+      "target": "print(2 ** 3)",
+      "prompt": "What is the output of print(2 ** 3) in Python?",
+      "options": [
+        "8",
+        "6",
+        "9",
+        "5"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "int('15') + 5",
+      "prompt": "What does int('15') + 5 evaluate to in Python?",
+      "options": [
+        "20",
+        "'155'",
+        "Error",
+        "15.5"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "len([1, 2, 3, 4])",
+      "prompt": "What is the result of len([1, 2, 3, 4])?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "0"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "type([])",
+      "prompt": "What is the output of type([]) in Python?",
+      "options": [
+        "<class 'list'>",
+        "<class 'dict'>",
+        "<class 'tuple'>",
+        "<class 'set'>"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "'python'[0:2].upper()",
+      "prompt": "What does 'python'[0:2].upper() evaluate to in Python?",
+      "options": [
+        "'PY'",
+        "'py'",
+        "'PYTHON'",
+        "'P'"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "bool(0)",
+      "prompt": "What is the boolean value of bool(0) in Python?",
+      "options": [
+        "False",
+        "True",
+        "None",
+        "Error"
+      ],
+      "correct": 0
+    }
+  ],
+  "idioms": [
+    {
+      "target": "BITE THE BULLET",
+      "prompt": "Which idiom means: To bravely face a painful or difficult situation?",
+      "options": [
+        "Bite the bullet",
+        "Spill the beans",
+        "Break a leg",
+        "Jump the gun"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "BREAK A LEG",
+      "prompt": "Which idiom is used to wish performers good luck before a show?",
+      "options": [
+        "Break a leg",
+        "Bite the dust",
+        "Call it a day",
+        "Hit the road"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "SPILL THE BEANS",
+      "prompt": "Which idiom means: To disclose a secret or reveal confidential info prematurely?",
+      "options": [
+        "Spill the beans",
+        "Bark up wrong tree",
+        "Cut corners",
+        "Blow hot & cold"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "HIT THE SACK",
+      "prompt": "Which idiom means: To go to bed or go to sleep?",
+      "options": [
+        "Hit the sack",
+        "Hit the ceiling",
+        "Bite the bullet",
+        "Hit the fan"
+      ],
+      "correct": 0
+    },
+    {
+      "target": "BURN MIDNIGHT OIL",
+      "prompt": "Which idiom means: To work or study late into the night?",
+      "options": [
+        "Burn the midnight oil",
+        "See eye to eye",
+        "Under the weather",
+        "Miss the boat"
+      ],
+      "correct": 0
+    }
+  ]
+}
