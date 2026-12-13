@@ -1,0 +1,14 @@
+[package]
+name = "nima_arcade_space_physics"
+version = "1.0.0"
+edition = "2021"
+description = "Rust + WebAssembly 3D Keplerian Orbital Mechanics, Asteroid Belt Instancing & Volumetric Starfield Engine for Nima's Arcade Space Theme"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
